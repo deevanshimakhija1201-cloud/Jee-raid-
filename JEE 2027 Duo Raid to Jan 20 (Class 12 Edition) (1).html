@@ -1,0 +1,2645 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE 2027: Duo Raid to Jan 20 — Class 12 PCM Edition</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07090f',
+            panel: '#101422',
+            cybercyan: '#06b6d4',
+            cybergold: '#f59e0b',
+            cyberrose: '#ef4444',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #07090f;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(6, 182, 212, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.06) 0%, transparent 55%);
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #07090f; }
+    ::-webkit-scrollbar-thumb { background: #23283d; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #384163; }
+
+    .rpg-card {
+      background: linear-gradient(145deg, rgba(17, 21, 36, 0.95), rgba(10, 13, 23, 0.98));
+      border: 1px solid rgba(46, 54, 84, 0.78);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+    }
+
+    .rpg-card-conquered {
+      background: linear-gradient(145deg, rgba(13, 44, 35, 0.92), rgba(9, 20, 19, 0.98));
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.16);
+    }
+
+    .rpg-card-overdrive {
+      background: linear-gradient(145deg, rgba(48, 32, 10, 0.94), rgba(15, 13, 22, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 32px rgba(245, 158, 11, 0.22);
+    }
+
+    .danger-pulse {
+      animation: dangerGlow 1.8s infinite;
+    }
+    @keyframes dangerGlow {
+      0%, 100% { box-shadow: 0 0 14px rgba(239, 68, 68, 0.28); border-color: rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 28px rgba(239, 68, 68, 0.65); border-color: rgba(239, 68, 68, 0.95); }
+    }
+
+    .nudge-banner-anim {
+      animation: slideDownBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes slideDownBounce {
+      0% { transform: translateY(-20px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #1c2033;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #fbbf24;
+      height: 17px;
+      width: 17px;
+      border-radius: 50%;
+      border: 2px solid #07090f;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Floating Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Incoming Partner Challenge / Taunt Banner -->
+  <div id="incoming-nudge-banner" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl nudge-banner-anim">
+    <div class="rounded-2xl bg-gradient-to-r from-cyan-950 via-indigo-950 to-amber-950 border-2 border-cyan-400 p-4 shadow-2xl shadow-cyan-500/30 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 animate-bounce shrink-0">
+          <i data-lucide="swords" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-bold">LIVE DUO CHALLENGE RECEIVED!</p>
+          <p id="incoming-nudge-text" class="text-sm font-bold text-white mt-0.5">Partner challenged you!</p>
+        </div>
+      </div>
+      <button onclick="dismissIncomingNudge()" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian text-xs font-extrabold shrink-0 transition">
+        ACCEPT!
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION & COMMAND HEADER                                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#07090f]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand & Instant Sync Status -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-indigo-600 to-amber-500 flex items-center justify-center shadow-lg shadow-cyan-500/25 text-white font-bold shrink-0">
+          <i data-lucide="flame" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-display font-extrabold text-sm sm:text-lg tracking-wide text-white">JEE 2027: DUO RAID (CLASS 12)</h1>
+            <button onclick="manualSyncNow()" id="connection-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition" title="Click to Sync Now">
+              <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="sync-status-label">SYNC READY</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            Class 12 PCM: <span class="text-cyan-400 font-semibold">Lectures (L1..Ln)</span> → <span class="text-amber-400 font-semibold">50–100 PYQs / Ch</span> → <span class="text-emerald-400 font-semibold">Topic Test</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Focus Timer, Room Code + PIN, Privacy, Sound, Coins, Level -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Pomodoro Boss Sprint Toggle -->
+        <button onclick="togglePomodoroPanel()" id="pomo-header-btn" class="flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 border border-indigo-500/40 px-2.5 py-1.5 rounded-xl text-xs font-mono font-bold text-indigo-300 transition" title="1.5x XP Focus Sprint Timer">
+          <i data-lucide="timer" class="w-3.5 h-3.5 text-indigo-400"></i>
+          <span id="pomo-mini-display">25:00</span>
+          <span id="pomo-multiplier-tag" class="hidden px-1 rounded bg-amber-500 text-obsidian text-[10px] font-extrabold">1.5x</span>
+        </button>
+
+        <!-- Duo Room + PIN Button (Initialized synchronously on page load!) -->
+        <button onclick="openDuoModal()" class="flex items-center gap-1.5 bg-cyan-950/80 hover:bg-cyan-900/80 border border-cyan-500/60 px-3 py-1.5 rounded-xl text-xs font-mono font-bold text-cyan-300 transition shadow-sm shadow-cyan-500/20">
+          <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>ROOM: <span id="header-room-code" class="text-white">------</span></span>
+          <span class="text-slate-500">|</span>
+          <span class="text-amber-300">PIN: <span id="header-room-pin" class="text-white">----</span></span>
+          <span id="header-room-lock-badge" class="hidden px-1 rounded bg-emerald-500/25 text-emerald-300 text-[9px]">2/2 LOCKED</span>
+        </button>
+
+        <!-- Privacy Shield Button -->
+        <button onclick="openPrivacyModal()" class="flex items-center gap-1 bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-emerald-300 transition" title="Privacy & Security Shield">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span class="hidden md:inline">Privacy</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button onclick="toggleSound()" id="sound-toggle-btn" class="p-2 rounded-xl bg-slate-900 border border-slate-800 text-cyan-400 hover:text-white transition" title="Toggle Arcade Sound FX">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Gold Coins -->
+        <div class="flex items-center gap-1.5 bg-slate-900 border border-amber-500/40 px-2.5 py-1.5 rounded-xl" title="Spend in Reward Vault">
+          <i data-lucide="coins" class="w-4 h-4 text-amber-400"></i>
+          <span id="hud-coins" class="font-mono font-bold text-xs sm:text-sm text-amber-300">120</span>
+        </div>
+
+        <!-- Level & XP -->
+        <div class="flex items-center gap-2 bg-slate-900 border border-indigo-500/40 px-2.5 py-1 rounded-xl">
+          <div class="text-right">
+            <div class="flex items-center gap-1.5">
+              <span id="hud-rank" class="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-cyan-400">JEE Cadet</span>
+              <span id="hud-level" class="font-mono text-[11px] font-extrabold bg-indigo-500/25 text-indigo-300 px-1.5 rounded">LVL 1</span>
+            </div>
+            <div class="w-20 sm:w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+              <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-500 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Pomodoro Boss Sprint Drawer -->
+    <div id="pomo-drawer" class="hidden border-t border-slate-800 bg-slate-950/95 px-4 py-2.5">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs font-bold border border-amber-500/40">1.5x XP & COINS ACTIVE</span>
+          <span class="text-xs text-slate-300">Lock in a deep-work JEE Sprint. Every lecture or PYQ logged while timer runs earns <strong>+50% Bonus Rewards</strong>!</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="setPomodoroDuration(25)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200">25m</button>
+          <button onclick="setPomodoroDuration(50)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200">50m</button>
+          <button onclick="startStopPomodoro()" id="pomo-start-btn" class="px-3.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i> <span>Start Sprint</span>
+          </button>
+          <button onclick="resetPomodoro()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-400">Reset</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- ===================================================================== -->
+    <!-- 2-PLAYER DUO ARENA PANEL (ASYNC + LIVE SYNC + ACTIVITY LOG)           -->
+    <!-- ===================================================================== -->
+    <section class="rpg-card rounded-2xl p-4 sm:p-5 border-cyan-500/35 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row gap-5">
+        
+        <!-- Left & Center: Player 1 vs Player 2 Battle Cards + Co-Op Progress -->
+        <div class="flex-1 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[11px] font-bold border border-cyan-500/30">2-PLAYER DUO ARENA</span>
+              <h2 class="font-display font-bold text-base sm:text-lg text-white">Co-Op Raid & Rival Race</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openDuoModal()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-1 transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Room, PIN & Sync Link
+              </button>
+              <button onclick="sendQuickChallenge('Complete 1 Class 12 chapter Set-1 (50 PYQs)!')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1 transition">
+                <i data-lucide="zap" class="w-3.5 h-3.5"></i> Challenge: Set 1 (50 PYQs)
+              </button>
+              <button onclick="sendQuickChallenge('Finish 2 Lectures today — no excuses!')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-bold flex items-center gap-1 transition">
+                <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i> Nudge: +2 Lectures
+              </button>
+            </div>
+          </div>
+
+          <!-- Two Player Cards Side-by-Side -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            
+            <!-- YOU (Active Player) -->
+            <div class="rounded-xl bg-slate-950/85 border border-cyan-500/45 p-3.5 space-y-2.5 relative">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div id="p1-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center font-display font-extrabold text-white text-sm shadow">
+                    P1
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span id="p1-name" class="font-bold text-sm text-white">You (Player 1)</span>
+                      <span class="px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[10px] font-bold">YOU</span>
+                    </div>
+                    <p id="p1-status-line" class="text-[11px] text-slate-400">Shield: 100% HP • Ready</p>
+                  </div>
+                </div>
+                <div class="text-right font-mono">
+                  <span id="p1-xp-badge" class="text-xs font-extrabold text-cyan-300">0 XP</span>
+                  <p id="p1-streak-badge" class="text-[11px] text-orange-400 font-bold">🔥 1d streak</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center font-mono">
+                <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800">
+                  <p class="text-[10px] text-slate-400">LECTURES</p>
+                  <p id="p1-lectures-stat" class="text-xs font-bold text-indigo-300">0/0</p>
+                </div>
+                <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800">
+                  <p class="text-[10px] text-slate-400">CHAPTER PYQs</p>
+                  <p id="p1-pyqs-stat" class="text-xs font-bold text-amber-300">0</p>
+                </div>
+                <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800">
+                  <p class="text-[10px] text-slate-400">CONQUERED</p>
+                  <p id="p1-conquered-stat" class="text-xs font-bold text-emerald-300">0/36</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- PARTNER (Rival / Co-Op Teammate) -->
+            <div class="rounded-xl bg-slate-950/85 border border-amber-500/45 p-3.5 space-y-2.5 relative">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div id="p2-avatar" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center font-display font-extrabold text-white text-sm shadow">
+                    P2
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <span id="p2-name" class="font-bold text-sm text-white">Partner (Waiting...)</span>
+                      <span id="p2-live-tag" class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">PARTNER</span>
+                    </div>
+                    <p id="p2-status-line" class="text-[11px] text-slate-400">Share Room Code + PIN to link devices!</p>
+                  </div>
+                </div>
+                <div class="text-right font-mono">
+                  <span id="p2-xp-badge" class="text-xs font-extrabold text-amber-300">0 XP</span>
+                  <p id="p2-streak-badge" class="text-[11px] text-orange-400 font-bold">🔥 1d streak</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-1 text-center font-mono">
+                <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800">
+                  <p class="text-[10px] text-slate-400">LECTURES</p>
+                  <p id="p2-lectures-stat" class="text-xs font-bold text-indigo-300">0/0</p>
+                </div>
+                <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800">
+                  <p class="text-[10px] text-slate-400">CHAPTER PYQs</p>
+                  <p id="p2-pyqs-stat" class="text-xs font-bold text-amber-300">0</p>
+                </div>
+                <div class="bg-slate-900/90 rounded-lg p-1.5 border border-slate-800">
+                  <p class="text-[10px] text-slate-400">CONQUERED</p>
+                  <p id="p2-conquered-stat" class="text-xs font-bold text-emerald-300">0/36</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Combined Duo Syllabus Conquest Bar -->
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold text-slate-200 flex items-center gap-1.5">
+                <i data-lucide="swords" class="w-4 h-4 text-cyan-400"></i>
+                <span>Duo XP Race & Async Sync (Works across different study timings!)</span>
+              </span>
+              <span id="race-verdict-text" class="font-mono font-bold text-cyan-300">Start ticking lectures or chapter PYQs!</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden flex">
+              <div id="coop-p1-bar" class="h-full bg-cyan-400 transition-all duration-500" style="width: 50%" title="Your XP Share"></div>
+              <div id="coop-p2-bar" class="h-full bg-amber-400 transition-all duration-500" style="width: 50%" title="Partner's XP Share"></div>
+            </div>
+            <div class="flex justify-between text-[10px] font-mono text-slate-400">
+              <span class="text-cyan-400">■ You</span>
+              <span>Saves to cloud relay + browser + shareable Sync Link</span>
+              <span class="text-amber-400">■ Partner</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Duo Activity Feed -->
+        <div class="w-full lg:w-80 rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Duo Activity Log</span>
+              </span>
+              <button onclick="openDuoModal()" class="text-[11px] text-cyan-400 hover:underline font-mono">Edit Name / PIN</button>
+            </div>
+            <div id="duo-activity-feed" class="space-y-2 max-h-44 overflow-y-auto pr-1 text-xs">
+              <p class="text-slate-500 italic">Waiting for first move... Complete a lecture or chapter PYQs!</p>
+            </div>
+          </div>
+          <div class="pt-2 mt-2 border-t border-slate-800/80 flex gap-1.5">
+            <input id="quick-chat-input" type="text" placeholder="Leave a note or taunt for partner..." onkeydown="if(event.key==='Enter') sendCustomNudge()" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500" />
+            <button onclick="sendCustomNudge()" class="px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- COMMAND METRICS: COUNTDOWN TO JAN 20, CONQUEST %, PER-CHAPTER PYQs    -->
+    <!-- ===================================================================== -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      
+      <!-- Card 1: Jan 20 Countdown & Realistic Daily Pace -->
+      <div class="rpg-card rounded-2xl p-4">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Deadline: 20 Jan 2027</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="days-left" class="font-mono text-3xl font-extrabold text-white">39</span>
+              <span class="text-xs text-slate-400 font-medium">days left</span>
+            </div>
+          </div>
+          <div class="p-2 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30">
+            <i data-lucide="hourglass" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
+          <span class="text-slate-400">Avg Pace Needed:</span>
+          <span id="required-pace" class="font-bold text-amber-400">6.4 Lec • 46 PYQ/d</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Your Class 12 PCM Syllabus Mastery -->
+      <div class="rpg-card rounded-2xl p-4">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Class 12 Conquest</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="overall-percent" class="font-mono text-3xl font-extrabold text-emerald-400">0%</span>
+              <span id="chapters-fraction" class="text-[11px] font-mono text-slate-400">(0/36 Bosses)</span>
+            </div>
+          </div>
+          <div class="p-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            <i data-lucide="trophy" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-2.5">
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="stage-breakdown-text" class="text-[11px] text-slate-400 mt-1.5 font-mono">0/251 Lectures • 0 Tests</p>
+        </div>
+      </div>
+
+      <!-- Card 3: Per-Chapter PYQ Arsenal (50 Set-1 / 100 Max per chapter) -->
+      <div class="rpg-card rounded-2xl p-4 border-amber-500/30">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1">
+              <span>Chapter PYQ Arsenal</span>
+              <span class="px-1.5 py-0.2 bg-amber-500/20 rounded text-[9px]">50–100 / CH</span>
+            </p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="total-pyqs" class="font-mono text-3xl font-extrabold text-amber-300">0</span>
+              <span id="target-pyqs" class="text-[11px] font-mono text-slate-400">/ 1,800 Set-1</span>
+            </div>
+          </div>
+          <div class="p-2 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30">
+            <i data-lucide="target" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
+          <span class="text-slate-400">Set-1 (50+) / 100-Max:</span>
+          <span id="overdrive-count" class="font-bold text-amber-400">0 Set-1 • 0 Max</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Momentum Shield HP ("Na ho to dikkat") -->
+      <div id="momentum-card" class="rpg-card rounded-2xl p-4 transition-all">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Momentum Shield (HP)</p>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="momentum-hp" class="font-mono text-3xl font-extrabold text-cyan-400">100%</span>
+              <span id="momentum-status" class="text-[11px] font-bold text-emerald-400">LOCKED IN</span>
+            </div>
+          </div>
+          <div class="p-2 rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="mt-2.5">
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="momentum-bar" class="h-full bg-gradient-to-r from-cyan-500 to-indigo-500 transition-all duration-500" style="width: 100%"></div>
+          </div>
+          <p id="today-pyq-goal" class="text-[11px] text-slate-400 mt-1.5">Today's Log: <span class="text-white font-mono font-bold">0 PYQs</span> • <span class="text-cyan-300 font-mono font-bold">0 Lec</span></p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CRITICAL BACKLOG / SLACKING ALERT BANNER -->
+    <div id="backlog-banner" class="hidden rounded-xl bg-gradient-to-r from-rose-950/95 via-red-900/70 to-rose-950/95 border border-rose-500/70 p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 danger-pulse">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-rose-500/20 rounded-lg text-rose-400 shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-rose-200">CRITICAL SHIELD BREACH: Your Momentum HP Dropped Below 50%!</h3>
+          <p class="text-xs text-rose-300/90">Watch a lecture or solve +10 chapter PYQs to restore your Shield HP and unlock the Reward Vault.</p>
+        </div>
+      </div>
+      <button onclick="openQuickAction()" class="shrink-0 px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg shadow-rose-600/30 transition">
+        +10 Emergency PYQs
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN NAVIGATION TABS & SEARCH / STATUS CONTROLS                       -->
+    <!-- ===================================================================== -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="switchMainTab('quests')" id="tab-quests" class="main-tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-lg shadow-indigo-600/25">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span>Class 12 Syllabus (36)</span>
+        </button>
+        <button onclick="switchMainTab('review-tests')" id="tab-review-tests" class="main-tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800">
+          <i data-lucide="layers" class="w-4 h-4 text-rose-400"></i>
+          <span>Review Tests (Multi-Ch)</span>
+          <span id="review-count-pill" class="px-1.5 py-0.2 text-[11px] font-mono rounded bg-rose-500/20 text-rose-300">0/2</span>
+        </button>
+        <button onclick="switchMainTab('achievements')" id="tab-achievements" class="main-tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800">
+          <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
+          <span>Badges</span>
+          <span id="badge-count-pill" class="px-1.5 py-0.2 text-[11px] font-mono rounded bg-slate-800 text-amber-400">0/8</span>
+        </button>
+        <button onclick="switchMainTab('shop')" id="tab-shop" class="main-tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800">
+          <i data-lucide="gift" class="w-4 h-4 text-emerald-400"></i>
+          <span>Reward Vault</span>
+        </button>
+      </div>
+
+      <div id="quest-controls" class="flex flex-wrap items-center gap-2">
+        <input id="chapter-search-input" type="text" oninput="renderChapters()" placeholder="Search Class 12 chapter..." class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 w-44 sm:w-52 focus:outline-none focus:border-cyan-500" />
+
+        <select id="status-filter" onchange="renderChapters()" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-cyan-500">
+          <option value="all">All Statuses</option>
+          <option value="in-progress">In Progress</option>
+          <option value="pending">Not Started</option>
+          <option value="needs-pyq">Lectures Done → Needs 50 PYQs</option>
+          <option value="ready-test">Ready for Topic Test (50+ PYQs)</option>
+          <option value="conquered">Conquered Bosses</option>
+          <option value="overdrive">100-PYQ Max Overdrive</option>
+        </select>
+
+        <button onclick="openAddChapterModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg shadow-emerald-600/20 transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Add Chapter</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: CLASS 12 JEE PCM SYLLABUS QUESTS                              -->
+    <!-- ===================================================================== -->
+    <div id="view-quests" class="space-y-4">
+      <!-- PCM Subject Filter Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="subject-pills"></div>
+
+      <!-- Subject Summary Strip -->
+      <div id="subject-summary-bar" class="rpg-card rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-4"></div>
+
+      <!-- Chapters Grid -->
+      <div id="chapters-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1B: MULTI-CHAPTER REVIEW TESTS (PART TESTS & COMBINED MOCKS)     -->
+    <!-- ===================================================================== -->
+    <div id="view-review-tests" class="hidden space-y-4">
+      <div class="rpg-card rounded-2xl p-5 border-rose-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-[10px] font-bold border border-rose-500/35">MULTI-CHAPTER BOSS RAIDS</span>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-white">Part Tests & Combined Review Arena</h2>
+          </div>
+          <p class="text-xs text-slate-400 mt-1">
+            Combine multiple Class 12 chapters across Physics, Chemistry & Maths. Completing a Review Test awards <strong class="text-amber-300">+400 to +800 XP</strong>, heals Momentum HP, and lets you compare scores head-to-head with your partner!
+          </p>
+        </div>
+        <button onclick="openCreateReviewTestModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white text-xs font-extrabold shadow-lg shadow-rose-600/25 flex items-center gap-1.5 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>New Multi-Chapter Test</span>
+        </button>
+      </div>
+
+      <!-- Review Test Summary Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rpg-card rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-slate-400 uppercase font-bold">Your Review Tests Done</p>
+            <p id="rt-stat-completed" class="font-mono text-2xl font-extrabold text-emerald-400 mt-0.5">0</p>
+          </div>
+          <i data-lucide="check-square" class="w-6 h-6 text-emerald-400/70"></i>
+        </div>
+        <div class="rpg-card rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-slate-400 uppercase font-bold">Avg Review Accuracy</p>
+            <p id="rt-stat-accuracy" class="font-mono text-2xl font-extrabold text-cyan-400 mt-0.5">--%</p>
+          </div>
+          <i data-lucide="crosshair" class="w-6 h-6 text-cyan-400/70"></i>
+        </div>
+        <div class="rpg-card rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] text-slate-400 uppercase font-bold">Weak Chapters Flagged</p>
+            <p id="rt-stat-weak" class="font-mono text-2xl font-extrabold text-amber-400 mt-0.5">0</p>
+          </div>
+          <i data-lucide="alert-circle" class="w-6 h-6 text-amber-400/70"></i>
+        </div>
+      </div>
+
+      <!-- Review Tests List -->
+      <div id="review-tests-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ACHIEVEMENTS                                                  -->
+    <!-- ===================================================================== -->
+    <div id="view-achievements" class="hidden space-y-4">
+      <div class="rpg-card rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-xl font-bold text-amber-400">JEE Hall of Valor & Milestones</h2>
+          <p class="text-xs text-slate-400 mt-1">Crush lectures, hit 50/100 PYQ milestones per chapter, and outpace your partner to unlock permanent badges.</p>
+        </div>
+        <span id="achievements-progress-text" class="font-mono text-lg font-bold text-white">0 / 8 Unlocked</span>
+      </div>
+      <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: REWARD VAULT                                                  -->
+    <!-- ===================================================================== -->
+    <div id="view-shop" class="hidden space-y-4">
+      <div class="rpg-card rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-xl font-bold text-amber-400">The Dopamine Vault</h2>
+          <p class="text-xs text-slate-400 mt-1">Earn Gold Coins from lectures, chapter PYQs, and topic tests. Keep Momentum HP above 40% to redeem guilt-free rewards!</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center gap-2">
+            <i data-lucide="coins" class="w-5 h-5 text-amber-400"></i>
+            <span id="shop-coin-balance" class="font-mono text-lg font-bold text-amber-300">120</span>
+          </div>
+          <button onclick="openAddRewardModal()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Custom Reward</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="rewards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="rpg-card rounded-2xl p-5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Recent Reward Redemptions</h3>
+        <div id="redemption-history" class="space-y-2 text-xs text-slate-400">
+          <p class="italic">No rewards redeemed yet. Finish a lecture or 25 PYQs to earn coins!</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 mt-6 border-t border-slate-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+    <div>
+      JEE Main 2027 Class 12 PCM Duo Raid • Target: <span class="text-slate-300 font-semibold">20 January 2027</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-4">
+      <button onclick="manualSyncNow()" class="text-cyan-400 hover:underline font-mono">Force Sync Now</button>
+      <button onclick="simulateNewDay()" class="hover:text-amber-400 transition underline decoration-dotted">Simulate Next Day</button>
+      <button onclick="openResetModal()" class="hover:text-rose-400 transition">Reset My Progress</button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal: 2-Player Duo Room, PIN & Async Snapshot Sync -->
+  <div id="modal-duo-room" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="rpg-card rounded-2xl max-w-lg w-full p-6 space-y-4 border-cyan-500/50 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-cyan-400 flex items-center gap-2">
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i>
+          <span>Private 2-Player Room & Sync Setup</span>
+        </h3>
+        <button onclick="closeModal('modal-duo-room')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Step 1: Your Profile Name -->
+      <div class="space-y-1.5">
+        <label class="block text-xs font-semibold text-slate-400">1. Your Raider Name (Use a different name from your partner)</label>
+        <div class="flex gap-2">
+          <input id="duo-player-name-input" type="text" maxlength="18" placeholder="e.g. Deevanshi / Raider-1" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500" />
+          <button onclick="updatePlayerName()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Save Name</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Active Room Code + Secret 4-Digit PIN -->
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-cyan-500/40 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="text-[10px] font-mono uppercase text-slate-400">2. Your Active Room Code & 4-Digit PIN</p>
+            <div class="flex items-center gap-3 mt-1">
+              <span id="modal-current-room-code" class="font-mono text-xl font-extrabold text-cyan-300 tracking-widest">------</span>
+              <span class="text-slate-600">|</span>
+              <span class="font-mono text-lg font-extrabold text-amber-300">PIN: <span id="modal-current-room-pin">----</span></span>
+            </div>
+          </div>
+          <button onclick="copyRoomCredentials()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white flex items-center gap-1.5 shadow">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span>Copy Link + Code + PIN</span>
+          </button>
+        </div>
+
+        <!-- Lock Room (Max 2 Players) Toggle -->
+        <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-emerald-300 flex items-center gap-1">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              <span>Lock Room (Max 2 Players)</span>
+            </p>
+            <p class="text-[10px] text-slate-400">Prevents any 3rd person from entering once you both join</p>
+          </div>
+          <button onclick="toggleRoomLock()" id="toggle-room-lock-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono font-bold text-slate-300">
+            UNLOCKED
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Join Partner's Room -->
+      <div class="space-y-2 pt-1 border-t border-slate-800">
+        <label class="block text-xs font-semibold text-slate-400">3. Or Enter Partner's Room Code & 4-Digit PIN</label>
+        <div class="grid grid-cols-5 gap-2">
+          <input id="join-room-code-input" type="text" maxlength="6" placeholder="ROOM CODE" class="col-span-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono uppercase text-cyan-300 focus:outline-none focus:border-cyan-500" />
+          <input id="join-room-pin-input" type="text" maxlength="4" placeholder="4-DIGIT PIN" class="col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none focus:border-amber-500" />
+        </div>
+        <button onclick="joinPartnerRoom()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian text-xs font-extrabold transition">
+          Connect to Partner's Room
+        </button>
+      </div>
+
+      <!-- Step 4: Instant Sync Snapshot (100% Guaranteed Fallback if Wi-Fi blocks relay) -->
+      <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-slate-300 flex items-center gap-1">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span>Instant Sync Code (100% Offline/WhatsApp Fallback)</span>
+          </span>
+          <button onclick="copySyncSnapshot()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-[11px] font-bold">
+            Copy My Sync Code
+          </button>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="paste-snapshot-input" type="text" placeholder="Paste partner's Sync Code here if needed..." class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-slate-300" />
+          <button onclick="importPartnerSnapshot()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold">Load</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Privacy & Security Guarantee -->
+  <div id="modal-privacy" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rpg-card rounded-2xl max-w-md w-full p-6 space-y-4 border-emerald-500/45">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-emerald-400 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+          <span>Privacy & Data Security Shield</span>
+        </h3>
+        <button onclick="closeModal('modal-privacy')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs text-slate-300 leading-relaxed">
+        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+          <p class="font-bold text-emerald-300">1. Zero Personal Info Collected</p>
+          <p class="text-slate-400">No email, phone number, school/coaching name, or password is ever requested or stored. Only your chosen nickname and Class 12 chapter stats exist.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+          <p class="font-bold text-cyan-300">2. Room Code + 4-Digit PIN + 2-Player Lock</p>
+          <p class="text-slate-400">Your room is keyed by both your 6-character Room Code and 4-digit PIN. Once both of you are connected, toggle <strong>Lock Room (Max 2 Players)</strong> so no 3rd device can join.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+          <p class="font-bold text-amber-300">3. Asynchronous Study Sync (Different Timings)</p>
+          <p class="text-slate-400">You don't need to be online at the same time. Every update saves automatically to cloud relay + browser storage so your partner sees it whenever they open the link.</p>
+        </div>
+      </div>
+      <div class="flex justify-end pt-1">
+        <button onclick="closeModal('modal-privacy')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Got It, Locked In!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Create Multi-Chapter Review Test -->
+  <div id="modal-create-review-test" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="rpg-card rounded-2xl max-w-xl w-full p-6 space-y-4 border-rose-500/45 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-rose-400">Create Multi-Chapter Review Test</h3>
+        <button onclick="closeModal('modal-create-review-test')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Review Test Title</label>
+          <input id="rt-title-input" type="text" placeholder="e.g., Electrodynamics + Calculus Part Test 1" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Max Marks</label>
+          <input id="rt-max-marks-input" type="number" min="20" max="360" value="300" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-amber-300" />
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs font-semibold text-slate-300">Select Class 12 Chapters Combined (<span id="rt-selected-count" class="text-cyan-400 font-mono">0</span> selected)</label>
+          <select id="rt-subject-filter" onchange="renderReviewChapterSelector()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-300">
+            <option value="All">All Class 12 PCM</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics">Mathematics</option>
+          </select>
+        </div>
+        <div id="rt-chapter-checkboxes" class="max-h-52 overflow-y-auto p-2.5 rounded-xl bg-slate-950 border border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-create-review-test')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveNewReviewTest()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold">Launch Review Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Log Multi-Chapter Review Test Score -->
+  <div id="modal-log-review-test" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="rpg-card rounded-2xl max-w-md w-full p-6 space-y-4 border-emerald-500/45 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-emerald-400">Log Review Test Result</h3>
+        <button onclick="closeModal('modal-log-review-test')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="log-rt-title" class="text-sm font-bold text-white"></p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Marks Scored</label>
+          <input id="log-rt-scored" type="number" min="0" max="360" value="210" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-base font-mono font-bold text-emerald-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Max Marks</label>
+          <input id="log-rt-max" type="number" min="10" max="360" value="300" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-base font-mono text-slate-400" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-amber-300 mb-1">Tag Weak Chapters from This Test (for Revision)</label>
+        <div id="log-rt-weak-chapters" class="max-h-36 overflow-y-auto p-2 rounded-xl bg-slate-950 border border-slate-800 space-y-1"></div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-log-review-test')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="confirmLogReviewTest()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">Save & Claim Raid XP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Chapter -->
+  <div id="modal-add-chapter" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rpg-card rounded-2xl max-w-md w-full p-6 space-y-4 border-indigo-500/40">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-white">Add Class 12 Chapter Boss</h3>
+        <button onclick="closeModal('modal-add-chapter')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Subject</label>
+          <select id="new-ch-subject" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics">Mathematics</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Chapter Title</label>
+          <input id="new-ch-title" type="text" placeholder="e.g., Wave Optics Revision" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Total Lectures in Chapter</label>
+          <input id="new-ch-lectures" type="number" min="1" max="30" value="8" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-mono text-cyan-300" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-add-chapter')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveNewChapter()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Spawn Chapter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Lecture Count for Existing Chapter -->
+  <div id="modal-edit-lectures" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rpg-card rounded-2xl max-w-sm w-full p-6 space-y-4 border-cyan-500/40">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-cyan-400">Customize Lecture Count</h3>
+        <button onclick="closeModal('modal-edit-lectures')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="edit-lec-chapter-name" class="text-xs font-semibold text-slate-200"></p>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">How many lectures are in your batch for this chapter?</label>
+        <input id="edit-lec-count-input" type="number" min="1" max="30" value="9" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-base font-mono font-bold text-cyan-300" />
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modal-edit-lectures')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveEditedLectureCount()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold">Update Lectures</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Topic-Wise Mock Test -->
+  <div id="modal-topic-test" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rpg-card rounded-2xl max-w-md w-full p-6 space-y-4 border-emerald-500/40">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-emerald-400">Stage 3: Chapter Topic Test</h3>
+        <button onclick="closeModal('modal-topic-test')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p id="test-modal-chapter-name" class="text-sm font-semibold text-slate-200"></p>
+      <p class="text-xs text-slate-400">Enter your topic test score (%) to defeat this Chapter Boss and broadcast your victory to your partner!</p>
+      <div>
+        <label class="block text-xs font-semibold text-slate-400 mb-1">Test Score / Accuracy (%)</label>
+        <input id="test-score-input" type="number" min="0" max="100" value="84" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-lg font-mono font-bold text-emerald-400" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-topic-test')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="confirmTopicTest()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Defeat Boss!</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Reward -->
+  <div id="modal-add-reward" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rpg-card rounded-2xl max-w-md w-full p-6 space-y-4 border-amber-500/40">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg font-bold text-amber-400">Create Custom Reward</h3>
+        <button onclick="closeModal('modal-add-reward')" class="text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Reward Title</label>
+          <input id="reward-title-input" type="text" placeholder="e.g., 1 Hour Gaming / Anime Episode" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Coin Cost</label>
+          <input id="reward-cost-input" type="number" min="50" step="50" value="300" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-mono text-amber-300" />
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-add-reward')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="saveCustomReward()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian text-xs font-bold">Add to Vault</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reset Confirmation -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rpg-card rounded-2xl max-w-sm w-full p-6 space-y-4 border-rose-500/50">
+      <h3 class="font-display text-lg font-bold text-rose-400">Reset Your Progress?</h3>
+      <p class="text-xs text-slate-300 leading-relaxed">This will reset your XP, lectures, chapter PYQ counts, and coins back to zero in this room. Are you sure?</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-reset')" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Cancel</button>
+        <button onclick="executeReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STANDALONE + NETLIFY + CLOUD SYNC ENGINE (CLASS 12 ONLY EDITION)      -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. STRICTLY CLASS 12 JEE MAIN PCM SYLLABUS (36 CHAPTERS: 12 PHY + 12 CHEM + 12 MATH)
+    // -----------------------------------------------------------------------
+    const JEE_CLASS12_PCM_CHAPTERS = [
+      // CLASS 12 PHYSICS (12 Chapters)
+      { id: 'phy12-1', subject: 'Physics', title: 'Electrostatics (Coulomb Law, Gauss Law, Electric Potential & Dipole)', totalLectures: 10, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-2', subject: 'Physics', title: 'Capacitance & Dielectrics', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-3', subject: 'Physics', title: 'Current Electricity (Circuits, RC & Electrical Instruments)', totalLectures: 9, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-4', subject: 'Physics', title: 'Magnetic Effects of Current & Magnetism', totalLectures: 9, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-5', subject: 'Physics', title: 'Electromagnetic Induction (EMI)', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-6', subject: 'Physics', title: 'Alternating Current (AC Circuits, Resonance & Transformers)', totalLectures: 5, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-7', subject: 'Physics', title: 'Electromagnetic Waves (EM Spectrum & Displacement Current)', totalLectures: 3, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-8', subject: 'Physics', title: 'Ray Optics & Optical Instruments', totalLectures: 11, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-9', subject: 'Physics', title: 'Wave Optics (YDSE, Diffraction & Polarisation)', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-10', subject: 'Physics', title: 'Dual Nature of Radiation & Matter', totalLectures: 4, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-11', subject: 'Physics', title: 'Atoms & Nuclei (Bohr Model, Radioactivity & Nuclear Fission/Fusion)', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'phy12-12', subject: 'Physics', title: 'Semiconductor Electronics & Logic Gates', totalLectures: 5, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+
+      // CLASS 12 CHEMISTRY (12 Chapters)
+      { id: 'chem12-1', subject: 'Chemistry', title: 'Solutions & Colligative Properties', totalLectures: 7, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-2', subject: 'Chemistry', title: 'Electrochemistry (Nernst Eq, Conductance & Cells)', totalLectures: 8, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-3', subject: 'Chemistry', title: 'Chemical Kinetics & Radioactivity', totalLectures: 7, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-4', subject: 'Chemistry', title: 'd- and f-Block Elements (Transition & Inner Transition Metals)', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-5', subject: 'Chemistry', title: 'Coordination Compounds (VBT, CFT, IUPAC & Isomerism)', totalLectures: 8, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-6', subject: 'Chemistry', title: 'Haloalkanes & Haloarenes (SN1, SN2, E1, E2)', totalLectures: 7, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-7', subject: 'Chemistry', title: 'Alcohols, Phenols & Ethers', totalLectures: 7, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-8', subject: 'Chemistry', title: 'Aldehydes, Ketones & Carboxylic Acids', totalLectures: 9, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-9', subject: 'Chemistry', title: 'Amines & Diazonium Salts', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-10', subject: 'Chemistry', title: 'Biomolecules (Carbohydrates, Proteins, Nucleic Acids & Vitamins)', totalLectures: 5, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-11', subject: 'Chemistry', title: 'Salt Analysis & Practical Organic Chemistry', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'chem12-12', subject: 'Chemistry', title: 'Purification & Qualitative / Quantitative Analysis', totalLectures: 4, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+
+      // CLASS 12 MATHEMATICS (12 Chapters)
+      { id: 'math12-1', subject: 'Mathematics', title: 'Relations & Functions (Equivalence, One-One, Onto)', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-2', subject: 'Mathematics', title: 'Inverse Trigonometric Functions (ITF)', totalLectures: 4, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-3', subject: 'Mathematics', title: 'Matrices (Algebra, Transpose, Symmetric & Adjoint)', totalLectures: 5, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-4', subject: 'Mathematics', title: 'Determinants & System of Linear Equations', totalLectures: 5, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-5', subject: 'Mathematics', title: 'Continuity & Differentiability (LCD & Method of Differentiation)', totalLectures: 7, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-6', subject: 'Mathematics', title: 'Applications of Derivatives (Tangents, Monotonicity, Maxima/Minima)', totalLectures: 9, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-7', subject: 'Mathematics', title: 'Indefinite Integration', totalLectures: 8, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-8', subject: 'Mathematics', title: 'Definite Integration & Area Under Curves', totalLectures: 8, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-9', subject: 'Mathematics', title: 'Differential Equations', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-10', subject: 'Mathematics', title: 'Vector Algebra (Dot, Cross & Scalar Triple Product)', totalLectures: 6, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-11', subject: 'Mathematics', title: 'Three-Dimensional (3D) Geometry (Lines & Planes)', totalLectures: 8, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+      { id: 'math12-12', subject: 'Mathematics', title: 'Probability (Conditional, Bayes Theorem & Random Variables)', totalLectures: 7, completedLectures: 0, pyqCount: 0, testDone: false, testScore: null },
+    ];
+
+    const DEFAULT_REWARDS = [
+      { id: 'rew-1', title: '1 Anime / Web Series Episode', cost: 250, icon: 'tv' },
+      { id: 'rew-2', title: '45 Mins Guilt-Free Gaming / Reels', cost: 300, icon: 'gamepad-2' },
+      { id: 'rew-3', title: 'Cold Coffee / Momos / Cheat Snack', cost: 500, icon: 'coffee' },
+      { id: 'rew-4', title: '2-Hour Movie Night Pass', cost: 850, icon: 'film' },
+      { id: 'rew-5', title: 'Sunday Evening Chill Pass', cost: 1500, icon: 'sun' },
+    ];
+
+    const ACHIEVEMENTS_LIST = [
+      { id: 'ach-1', title: 'First Blood', desc: 'Complete your very first Class 12 lecture', xp: 100, icon: 'play-circle', check: s => s.chapters.some(c => c.completedLectures >= 1) },
+      { id: 'ach-2', title: 'Set-1 Crusher', desc: 'Solve 50 PYQs in any Class 12 chapter', xp: 200, icon: 'target', check: s => s.chapters.some(c => c.pyqCount >= 50) },
+      { id: 'ach-3', title: '100-PYQ Overdrive', desc: 'Hit the maximum 100 PYQs in a chapter', xp: 350, icon: 'zap', check: s => s.chapters.some(c => c.pyqCount >= 100) },
+      { id: 'ach-4', title: 'Boss Slayer', desc: 'Conquer a full chapter (Lectures + 50 PYQs + Test)', xp: 300, icon: 'trophy', check: s => s.chapters.some(c => c.testDone) },
+      { id: 'ach-5', title: '500 PYQ Club', desc: 'Solve 500+ total chapter PYQs across Class 12 PCM', xp: 500, icon: 'flame', check: s => s.chapters.reduce((a, c) => a + c.pyqCount, 0) >= 500 },
+      { id: 'ach-6', title: 'Part-Test Veteran', desc: 'Complete a Multi-Chapter Review Test', xp: 400, icon: 'layers', check: s => (s.reviewTests || []).some(t => t.myScore !== null) },
+      { id: 'ach-7', title: 'PCM Triple Threat', desc: 'Conquer at least 1 chapter each in Phy, Chem & Math', xp: 600, icon: 'shield', check: s => ['Physics', 'Chemistry', 'Mathematics'].every(sub => s.chapters.some(c => c.subject === sub && c.testDone)) },
+      { id: 'ach-8', title: '10 Bosses Down', desc: 'Conquer 10 full Class 12 JEE chapters', xp: 1000, icon: 'crown', check: s => s.chapters.filter(c => c.testDone).length >= 10 },
+    ];
+
+    const RANKS = [
+      { minLevel: 1, title: 'JEE Cadet' },
+      { minLevel: 3, title: 'PYQ Striker' },
+      { minLevel: 6, title: '99%ile Contender' },
+      { minLevel: 10, title: 'AIR-1000 Vanguard' },
+      { minLevel: 15, title: 'AIR-100 Slayer' },
+      { minLevel: 22, title: 'IIT Bombay Titan' },
+    ];
+
+    // -----------------------------------------------------------------------
+    // 2. WEB AUDIO SYNTHESIZER (ARCADE DOPAMINE SOUND FX)
+    // -----------------------------------------------------------------------
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'lecture') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.18);
+        } else if (type === 'pyq') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.07);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        } else if (type === 'levelup') {
+          osc.type = 'sawtooth';
+          [440, 554.37, 659.25, 880].forEach((freq, idx) => osc.frequency.setValueAtTime(freq, now + idx * 0.08));
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.45);
+        } else if (type === 'nudge') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(880, now + 0.1);
+          osc.frequency.setValueAtTime(660, now + 0.2);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now); osc.stop(now + 0.35);
+        }
+      } catch (e) {}
+    }
+
+    window.toggleSound = function() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('sound-toggle-btn');
+      btn.innerHTML = soundEnabled
+        ? `<i data-lucide="volume-2" class="w-4 h-4 text-cyan-400"></i>`
+        : `<i data-lucide="volume-x" class="w-4 h-4 text-slate-500"></i>`;
+      lucide.createIcons({ root: btn });
+    };
+
+    // -----------------------------------------------------------------------
+    // 3. SYNCHRONOUS ROOM/PIN INIT + CLOUD RELAY + LOCALSTORAGE (NETLIFY READY)
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'jee2027_class12_duo_v4';
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    function generatePin() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function getDeviceId() {
+      let id = localStorage.getItem('jee2027_c12_device_uid');
+      if (!id) {
+        id = 'dev-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        localStorage.setItem('jee2027_c12_device_uid', id);
+      }
+      return id;
+    }
+
+    const myDeviceId = getDeviceId();
+    const urlParams = new URLSearchParams(window.location.search);
+
+    let savedLocal = null;
+    try {
+      savedLocal = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    } catch (e) {}
+
+    let activeRoomCode = (urlParams.get('room') || (savedLocal && savedLocal.roomCode) || generateRoomCode()).toUpperCase().slice(0, 6);
+    let activeRoomPin = (urlParams.get('pin') || (savedLocal && savedLocal.roomPin) || generatePin()).replace(/\D/g, '').slice(0, 4) || generatePin();
+    let roomLocked = (savedLocal && savedLocal.roomLocked) || false;
+    let roomAllowedIds = (savedLocal && savedLocal.roomAllowedIds) || [myDeviceId];
+
+    let myState = (savedLocal && savedLocal.myState) ? savedLocal.myState : {
+      deviceId: myDeviceId,
+      name: 'Raider-' + Math.floor(100 + Math.random() * 900),
+      xp: 0,
+      coins: 120,
+      streak: 1,
+      momentumHP: 100,
+      lastActiveDate: new Date().toISOString().split('T')[0],
+      todayPyqsSolved: 0,
+      todayLecturesDone: 0,
+      selectedSubject: 'All',
+      chapters: JSON.parse(JSON.stringify(JEE_CLASS12_PCM_CHAPTERS)),
+      reviewTests: [
+        {
+          id: 'rt12-sample-1',
+          title: 'Class 12 Electrodynamics Part Test (Electrostatics, Cap & Current)',
+          chapterIds: ['phy12-1', 'phy12-2', 'phy12-3'],
+          maxMarks: 120,
+          myScore: null,
+          weakChapterIds: [],
+          createdBy: 'System Raid'
+        },
+        {
+          id: 'rt12-sample-2',
+          title: 'Class 12 PCM Combined Mock (Electrochem, Haloalkanes, Matrices & LCD)',
+          chapterIds: ['chem12-2', 'chem12-6', 'math12-3', 'math12-5'],
+          maxMarks: 300,
+          myScore: null,
+          weakChapterIds: [],
+          createdBy: 'System Raid'
+        }
+      ],
+      rewards: JSON.parse(JSON.stringify(DEFAULT_REWARDS)),
+      redemptions: [],
+      unlockedBadges: [],
+      updatedAt: Date.now()
+    };
+
+    myState.deviceId = myDeviceId;
+    let partnerState = (savedLocal && savedLocal.partnerState) || null;
+    let liveEvents = (savedLocal && savedLocal.liveEvents) || [];
+    let lastSeenNudgeId = null;
+
+    function getRelayTopic() {
+      return `jee2027_c12_${activeRoomCode}_${activeRoomPin}`;
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          roomCode: activeRoomCode,
+          roomPin: activeRoomPin,
+          roomLocked,
+          roomAllowedIds,
+          myState,
+          partnerState,
+          liveEvents
+        }));
+      } catch (e) {}
+    }
+
+    function setSyncBadge(status, text) {
+      const badge = document.getElementById('connection-badge');
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-status-label');
+      if (!badge || !dot || !label) return;
+
+      label.textContent = text;
+      if (status === 'synced') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+      } else if (status === 'syncing') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/40 hover:bg-amber-500/25 transition';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+      }
+    }
+
+    async function pushToCloudRelay(extraEvent = null) {
+      myState.updatedAt = Date.now();
+      saveLocalCache();
+      setSyncBadge('syncing', 'SYNCING...');
+
+      const compactPayload = {
+        senderId: myDeviceId,
+        roomCode: activeRoomCode,
+        roomPin: activeRoomPin,
+        roomLocked,
+        roomAllowedIds,
+        player: {
+          deviceId: myDeviceId,
+          name: myState.name,
+          xp: myState.xp,
+          coins: myState.coins,
+          streak: myState.streak,
+          momentumHP: myState.momentumHP,
+          todayPyqsSolved: myState.todayPyqsSolved,
+          todayLecturesDone: myState.todayLecturesDone,
+          updatedAt: myState.updatedAt,
+          chapters: myState.chapters.map(c => ({
+            id: c.id,
+            subject: c.subject,
+            title: c.title,
+            totalLectures: c.totalLectures,
+            completedLectures: c.completedLectures,
+            pyqCount: c.pyqCount,
+            testDone: c.testDone,
+            testScore: c.testScore
+          })),
+          reviewTests: myState.reviewTests
+        },
+        event: extraEvent
+      };
+
+      try {
+        await fetch(`https://ntfy.sh/${getRelayTopic()}`, {
+          method: 'POST',
+          headers: { 'Title': 'JEE2027_C12_SYNC' },
+          body: JSON.stringify(compactPayload)
+        });
+        setSyncBadge('synced', 'SYNCED • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+      } catch (err) {
+        setSyncBadge('local', 'SAVED LOCALLY (TAP SYNC)');
+      }
+    }
+
+    async function pullFromCloudRelay(isManual = false) {
+      if (isManual) setSyncBadge('syncing', 'CHECKING PARTNER...');
+      try {
+        const res = await fetch(`https://ntfy.sh/${getRelayTopic()}/json?poll=1&since=24h`);
+        if (!res.ok) throw new Error('Relay unavailable');
+        const text = await res.text();
+        const lines = text.trim().split('\n').filter(Boolean);
+
+        let latestPartner = partnerState;
+        let updatedEvents = [...liveEvents];
+
+        for (const line of lines) {
+          try {
+            const wrapper = JSON.parse(line);
+            if (!wrapper.message) continue;
+            const data = JSON.parse(wrapper.message);
+            if (data.roomCode !== activeRoomCode || data.roomPin !== activeRoomPin) continue;
+
+            if (data.roomLocked && Array.isArray(data.roomAllowedIds) && data.roomAllowedIds.length >= 2) {
+              if (!data.roomAllowedIds.includes(myDeviceId)) {
+                showToast('This room is LOCKED (Max 2 Players already inside)!', 'danger');
+                return;
+              }
+              roomLocked = true;
+              roomAllowedIds = data.roomAllowedIds;
+            }
+
+            if (data.senderId !== myDeviceId && data.player) {
+              if (!latestPartner || (data.player.updatedAt || 0) >= (latestPartner.updatedAt || 0)) {
+                latestPartner = data.player;
+              }
+            }
+
+            if (data.event && data.event.id && !updatedEvents.some(e => e.id === data.event.id)) {
+              updatedEvents.push(data.event);
+              if (data.event.type === 'nudge' && data.senderId !== myDeviceId && (Date.now() - data.event.timestamp) < 120000) {
+                if (data.event.id !== lastSeenNudgeId) {
+                  lastSeenNudgeId = data.event.id;
+                  triggerIncomingNudgeBanner(data.event.senderName, data.event.message);
+                }
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (latestPartner) {
+          partnerState = latestPartner;
+          if (Array.isArray(partnerState.reviewTests)) {
+            partnerState.reviewTests.forEach(prt => {
+              if (!myState.reviewTests.some(mrt => mrt.id === prt.id)) {
+                myState.reviewTests.push({ ...prt, myScore: null, weakChapterIds: [] });
+              }
+            });
+          }
+        }
+
+        updatedEvents.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        liveEvents = updatedEvents.slice(0, 30);
+
+        saveLocalCache();
+        updateAllUI();
+        setSyncBadge('synced', 'SYNCED • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+        if (isManual) showToast(partnerState ? `Synced! Partner ${partnerState.name} is at ${partnerState.xp} XP.` : 'Synced with cloud! Waiting for partner to join Room + PIN.', 'success');
+      } catch (err) {
+        setSyncBadge('local', 'READY (TAP SYNC)');
+        if (isManual) showToast('Could not reach cloud relay—use Instant Sync Code in Room modal if needed.', 'danger');
+      }
+    }
+
+    window.manualSyncNow = async function() {
+      await pushToCloudRelay();
+      await pullFromCloudRelay(true);
+    };
+
+    async function logRoomEvent(type, message) {
+      const ev = {
+        id: 'ev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        type,
+        senderId: myDeviceId,
+        senderName: myState.name,
+        message,
+        timestamp: Date.now()
+      };
+      liveEvents.unshift(ev);
+      liveEvents = liveEvents.slice(0, 30);
+      renderActivityFeed();
+      await pushToCloudRelay(ev);
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. DUO ROOM, PIN, LOCK & SNAPSHOT SHARE CONTROLS
+    // -----------------------------------------------------------------------
+    function updateRoomHeaderUI() {
+      document.getElementById('header-room-code').textContent = activeRoomCode;
+      document.getElementById('header-room-pin').textContent = activeRoomPin;
+      document.getElementById('modal-current-room-code').textContent = activeRoomCode;
+      document.getElementById('modal-current-room-pin').textContent = activeRoomPin;
+
+      const lockBadge = document.getElementById('header-room-lock-badge');
+      const lockBtn = document.getElementById('toggle-room-lock-btn');
+      if (roomLocked) {
+        lockBadge.classList.remove('hidden');
+        if (lockBtn) {
+          lockBtn.textContent = 'LOCKED (2/2)';
+          lockBtn.className = 'px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-xs font-mono font-bold text-emerald-300';
+        }
+      } else {
+        lockBadge.classList.add('hidden');
+        if (lockBtn) {
+          lockBtn.textContent = 'UNLOCKED';
+          lockBtn.className = 'px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-mono font-bold text-slate-300';
+        }
+      }
+    }
+
+    window.openDuoModal = function() {
+      document.getElementById('duo-player-name-input').value = myState.name;
+      updateRoomHeaderUI();
+      document.getElementById('modal-duo-room').classList.remove('hidden');
+    };
+
+    window.openPrivacyModal = function() {
+      document.getElementById('modal-privacy').classList.remove('hidden');
+    };
+
+    window.updatePlayerName = async function() {
+      const val = document.getElementById('duo-player-name-input').value.trim();
+      if (!val) return;
+      myState.name = val;
+      saveLocalCache();
+      updateAllUI();
+      await pushToCloudRelay();
+      showToast(`Name updated to "${val}"`, 'success');
+    };
+
+    window.toggleRoomLock = async function() {
+      roomLocked = !roomLocked;
+      const ids = [myDeviceId];
+      if (partnerState && partnerState.deviceId) ids.push(partnerState.deviceId);
+      roomAllowedIds = ids;
+      updateRoomHeaderUI();
+      saveLocalCache();
+      await pushToCloudRelay();
+      showToast(roomLocked ? 'Room LOCKED (Max 2 Players)! Outsiders blocked.' : 'Room Unlocked.', roomLocked ? 'success' : 'info');
+    };
+
+    window.copyRoomCredentials = function() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const inviteUrl = `${baseUrl}?room=${activeRoomCode}&pin=${activeRoomPin}`;
+      const shareText = `Join my JEE 2027 Class 12 Duo Raid Room!\nLink: ${inviteUrl}\nRoom Code: ${activeRoomCode}\nSecret PIN: ${activeRoomPin}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = shareText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Copied Invite Link + Room (${activeRoomCode}) + PIN (${activeRoomPin})!`, 'gold');
+    };
+
+    window.joinPartnerRoom = async function() {
+      const code = document.getElementById('join-room-code-input').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const pin = document.getElementById('join-room-pin-input').value.trim().replace(/\D/g, '');
+      if (code.length < 4 || pin.length !== 4) {
+        showToast('Enter both the 6-character Room Code and 4-digit PIN.', 'danger');
+        return;
+      }
+      activeRoomCode = code;
+      activeRoomPin = pin;
+      partnerState = null;
+      liveEvents = [];
+      updateRoomHeaderUI();
+      saveLocalCache();
+      closeModal('modal-duo-room');
+      showToast(`Connected to Room ${code} (PIN ${pin})! Syncing...`, 'success');
+      await logRoomEvent('join', `joined Room ${code} with verified PIN!`);
+      await pullFromCloudRelay(true);
+    };
+
+    window.copySyncSnapshot = function() {
+      const snap = btoa(unescape(encodeURIComponent(JSON.stringify({
+        deviceId: myDeviceId,
+        name: myState.name,
+        xp: myState.xp,
+        streak: myState.streak,
+        momentumHP: myState.momentumHP,
+        todayPyqsSolved: myState.todayPyqsSolved,
+        todayLecturesDone: myState.todayLecturesDone,
+        updatedAt: Date.now(),
+        chapters: myState.chapters,
+        reviewTests: myState.reviewTests
+      }))));
+      const tempInput = document.createElement('textarea');
+      tempInput.value = 'JEE2027SNAP:' + snap;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Copied your Sync Code! Paste it on WhatsApp for your partner.', 'gold');
+    };
+
+    window.importPartnerSnapshot = function() {
+      const raw = document.getElementById('paste-snapshot-input').value.trim();
+      if (!raw.startsWith('JEE2027SNAP:')) {
+        showToast('Invalid Sync Code format.', 'danger');
+        return;
+      }
+      try {
+        const jsonStr = decodeURIComponent(escape(atob(raw.replace('JEE2027SNAP:', ''))));
+        const parsed = JSON.parse(jsonStr);
+        partnerState = parsed;
+        document.getElementById('paste-snapshot-input').value = '';
+        saveLocalCache();
+        updateAllUI();
+        closeModal('modal-duo-room');
+        showToast(`Loaded ${parsed.name}'s latest progress (${parsed.xp} XP)!`, 'success');
+      } catch (e) {
+        showToast('Could not read Sync Code.', 'danger');
+      }
+    };
+
+    window.sendQuickChallenge = async function(challengeText) {
+      playSound('nudge');
+      await logRoomEvent('nudge', challengeText);
+      showToast(`Challenge sent: "${challengeText}"`, 'gold');
+    };
+
+    window.sendCustomNudge = async function() {
+      const input = document.getElementById('quick-chat-input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = '';
+      playSound('nudge');
+      await logRoomEvent('nudge', msg);
+    };
+
+    function triggerIncomingNudgeBanner(senderName, msg) {
+      playSound('nudge');
+      document.getElementById('incoming-nudge-text').textContent = `${senderName}: "${msg}"`;
+      document.getElementById('incoming-nudge-banner').classList.remove('hidden');
+    }
+
+    window.dismissIncomingNudge = function() {
+      document.getElementById('incoming-nudge-banner').classList.add('hidden');
+    };
+
+    function renderActivityFeed() {
+      const container = document.getElementById('duo-activity-feed');
+      if (!liveEvents.length) {
+        container.innerHTML = `<p class="text-slate-500 italic">No activity yet. Watch a Class 12 lecture or solve chapter PYQs to kick off the race!</p>`;
+        return;
+      }
+      container.innerHTML = liveEvents.map(ev => {
+        const isMe = ev.senderId === myDeviceId;
+        const nameColor = isMe ? 'text-cyan-400' : 'text-amber-400';
+        const isNudge = ev.type === 'nudge';
+        const timeStr = new Date(ev.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="p-2 rounded-lg ${isNudge ? 'bg-amber-500/15 border border-amber-500/40' : 'bg-slate-900/80 border border-slate-800/80'}">
+            <div class="flex items-center justify-between text-[10px] font-mono mb-0.5">
+              <span class="font-bold ${nameColor}">${ev.senderName}</span>
+              <span class="text-slate-500">${timeStr}</span>
+            </div>
+            <p class="text-slate-200 leading-snug">${isNudge ? '⚡ ' : ''}${ev.message}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. POMODORO BOSS SPRINT (1.5x MULTIPLIER)
+    // -----------------------------------------------------------------------
+    let pomoDuration = 25 * 60;
+    let pomoSeconds = pomoDuration;
+    let pomoRunning = false;
+    let pomoInterval = null;
+
+    window.togglePomodoroPanel = function() {
+      document.getElementById('pomo-drawer').classList.toggle('hidden');
+    };
+
+    window.setPomodoroDuration = function(mins) {
+      pomoRunning = false;
+      clearInterval(pomoInterval);
+      pomoDuration = mins * 60;
+      pomoSeconds = pomoDuration;
+      updatePomodoroUI();
+    };
+
+    window.startStopPomodoro = function() {
+      if (pomoRunning) {
+        pomoRunning = false;
+        clearInterval(pomoInterval);
+      } else {
+        pomoRunning = true;
+        playSound('lecture');
+        showToast('1.5x Focus Sprint Started! Every action earns +50% XP & Coins!', 'gold');
+        pomoInterval = setInterval(() => {
+          if (pomoSeconds > 0) {
+            pomoSeconds--;
+            updatePomodoroUI();
+          } else {
+            pomoRunning = false;
+            clearInterval(pomoInterval);
+            pomoSeconds = pomoDuration;
+            awardRewards(150, 75, 'Completed Full Focus Sprint!');
+            updatePomodoroUI();
+          }
+        }, 1000);
+      }
+      updatePomodoroUI();
+    };
+
+    window.resetPomodoro = function() {
+      pomoRunning = false;
+      clearInterval(pomoInterval);
+      pomoSeconds = pomoDuration;
+      updatePomodoroUI();
+    };
+
+    function updatePomodoroUI() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
+      const s = String(pomoSeconds % 60).padStart(2, '0');
+      document.getElementById('pomo-mini-display').textContent = `${m}:${s}`;
+      const multTag = document.getElementById('pomo-multiplier-tag');
+      const startBtn = document.getElementById('pomo-start-btn');
+
+      if (pomoRunning) {
+        multTag.classList.remove('hidden');
+        startBtn.innerHTML = `<i data-lucide="pause" class="w-3.5 h-3.5"></i> <span>Pause</span>`;
+        startBtn.className = 'px-3.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-1';
+      } else {
+        multTag.classList.add('hidden');
+        startBtn.innerHTML = `<i data-lucide="play" class="w-3.5 h-3.5"></i> <span>Start Sprint</span>`;
+        startBtn.className = 'px-3.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1';
+      }
+      lucide.createIcons({ root: startBtn });
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. REWARDS, XP & LEVELING ENGINE
+    // -----------------------------------------------------------------------
+    function getLevelInfo(xpVal) {
+      const level = Math.floor(xpVal / 600) + 1;
+      const currentXp = xpVal % 600;
+      const progressPct = (currentXp / 600) * 100;
+      let rankTitle = RANKS[0].title;
+      for (const r of RANKS) {
+        if (level >= r.minLevel) rankTitle = r.title;
+      }
+      return { level, progressPct, rankTitle };
+    }
+
+    function awardRewards(baseXp, baseCoins, reason, broadcastMsg = null) {
+      const mult = pomoRunning ? 1.5 : 1;
+      const xpGain = Math.round(baseXp * mult);
+      const coinGain = Math.round(baseCoins * mult);
+
+      const oldLevel = getLevelInfo(myState.xp).level;
+      myState.xp += xpGain;
+      myState.coins += coinGain;
+      const newLevel = getLevelInfo(myState.xp).level;
+
+      const multLabel = pomoRunning ? ' (1.5x Sprint!)' : '';
+      showToast(`+${xpGain} XP • +${coinGain} Coins${multLabel} — ${reason}`, 'gold');
+
+      if (newLevel > oldLevel) {
+        playSound('levelup');
+        triggerConfetti();
+        setTimeout(() => {
+          showToast(`LEVEL UP! Reached Level ${newLevel} (${getLevelInfo(myState.xp).rankTitle})!`, 'success');
+        }, 350);
+        logRoomEvent('levelup', `leveled up to LVL ${newLevel} (${getLevelInfo(myState.xp).rankTitle})!`);
+      } else if (broadcastMsg) {
+        logRoomEvent('progress', broadcastMsg);
+      } else {
+        pushToCloudRelay();
+      }
+
+      evaluateAchievements();
+      updateAllUI();
+    }
+
+    function evaluateAchievements() {
+      for (const ach of ACHIEVEMENTS_LIST) {
+        if (!myState.unlockedBadges.includes(ach.id) && ach.check(myState)) {
+          myState.unlockedBadges.push(ach.id);
+          myState.xp += ach.xp;
+          triggerConfetti();
+          showToast(`BADGE UNLOCKED: ${ach.title} (+${ach.xp} XP)!`, 'success');
+        }
+      }
+    }
+
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 75,
+          spread: 70,
+          origin: { y: 0.65 },
+          colors: ['#06b6d4', '#fbbf24', '#34d399', '#818cf8']
+        });
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      let styles = 'bg-slate-900 border-slate-700 text-slate-100';
+      let icon = 'sparkles';
+
+      if (type === 'gold') { styles = 'bg-amber-950/95 border-amber-500/60 text-amber-200'; icon = 'coins'; }
+      else if (type === 'success') { styles = 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200'; icon = 'trophy'; }
+      else if (type === 'danger') { styles = 'bg-rose-950/95 border-rose-500/70 text-rose-200'; icon = 'shield-alert'; }
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl text-xs font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${styles}`;
+      toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons({ root: toast });
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. STAGE 1 (LECTURES), STAGE 2 (50-100 PYQs PER CHAPTER), STAGE 3 (TEST)
+    // -----------------------------------------------------------------------
+    let activeTestChapterId = null;
+    let activeEditLecChapterId = null;
+
+    window.setLectureProgress = function(chapterId, targetCompletedCount) {
+      const ch = myState.chapters.find(c => c.id === chapterId);
+      if (!ch) return;
+
+      const clamped = Math.max(0, Math.min(ch.totalLectures, targetCompletedCount));
+      const delta = clamped - ch.completedLectures;
+      if (delta === 0) return;
+
+      ch.completedLectures = clamped;
+
+      if (delta > 0) {
+        playSound('lecture');
+        myState.todayLecturesDone += delta;
+        myState.momentumHP = Math.min(100, myState.momentumHP + delta * 3);
+
+        const shortTitle = ch.title.split('(')[0].trim();
+        const allLecturesFinished = ch.completedLectures === ch.totalLectures;
+
+        if (allLecturesFinished) {
+          triggerConfetti();
+          awardRewards(
+            delta * 35 + 80,
+            delta * 15 + 40,
+            `All ${ch.totalLectures} Lectures Finished: ${shortTitle}!`,
+            `completed ALL ${ch.totalLectures} lectures of ${shortTitle}!`
+          );
+        } else {
+          awardRewards(
+            delta * 35,
+            delta * 15,
+            `Lecture ${ch.completedLectures}/${ch.totalLectures} done in ${shortTitle}`,
+            `watched Lecture ${ch.completedLectures}/${ch.totalLectures} of ${shortTitle}`
+          );
+        }
+      } else {
+        if (ch.completedLectures < ch.totalLectures && ch.testDone) {
+          ch.testDone = false;
+          ch.testScore = null;
+        }
+        pushToCloudRelay();
+        updateAllUI();
+      }
+    };
+
+    window.toggleSingleLecturePill = function(chapterId, lectureNumber) {
+      const ch = myState.chapters.find(c => c.id === chapterId);
+      if (!ch) return;
+      if (ch.completedLectures === lectureNumber) {
+        setLectureProgress(chapterId, lectureNumber - 1);
+      } else {
+        setLectureProgress(chapterId, lectureNumber);
+      }
+    };
+
+    window.updatePyqCount = function(chapterId, newCount) {
+      const ch = myState.chapters.find(c => c.id === chapterId);
+      if (!ch) return;
+
+      if (ch.completedLectures === 0) {
+        showToast('Tick at least 1 lecture in this chapter before logging chapter PYQs!', 'danger');
+        return;
+      }
+
+      const clamped = Math.max(0, Math.min(100, parseInt(newCount, 10) || 0));
+      const delta = clamped - ch.pyqCount;
+      if (delta === 0) return;
+
+      const oldCount = ch.pyqCount;
+      ch.pyqCount = clamped;
+      const shortTitle = ch.title.split('(')[0].trim();
+
+      if (delta > 0) {
+        playSound('pyq');
+        myState.todayPyqsSolved += delta;
+        myState.momentumHP = Math.min(100, myState.momentumHP + Math.ceil(delta / 4));
+
+        let xp = delta * 3;
+        let coins = Math.round(delta * 1.5);
+        let reason = `+${delta} PYQs in ${shortTitle} (${clamped}/100)`;
+        let broadcast = `solved +${delta} PYQs in ${shortTitle} (${clamped}/100)`;
+
+        if (oldCount < 50 && clamped >= 50) {
+          xp += 150;
+          coins += 80;
+          reason = `SET 1 CLEARED (50 PYQs) in ${shortTitle}!`;
+          broadcast = `cleared SET 1 (50 PYQs) in ${shortTitle}!`;
+          triggerConfetti();
+        }
+        if (oldCount < 100 && clamped === 100) {
+          xp += 300;
+          coins += 150;
+          reason = `100-PYQ MAX OVERDRIVE in ${shortTitle}!`;
+          broadcast = `hit 100/100 PYQ OVERDRIVE in ${shortTitle}! 🔥`;
+          triggerConfetti();
+        }
+
+        awardRewards(xp, coins, reason, broadcast);
+      } else {
+        if (clamped < 50 && ch.testDone) {
+          ch.testDone = false;
+          ch.testScore = null;
+        }
+        pushToCloudRelay();
+        updateAllUI();
+      }
+    };
+
+    window.addPyqs = function(chapterId, amount) {
+      const ch = myState.chapters.find(c => c.id === chapterId);
+      if (!ch) return;
+      updatePyqCount(chapterId, ch.pyqCount + amount);
+    };
+
+    window.openTopicTestModal = function(chapterId) {
+      const ch = myState.chapters.find(c => c.id === chapterId);
+      if (!ch) return;
+
+      if (ch.completedLectures < ch.totalLectures || ch.pyqCount < 50) {
+        showToast(`Complete all ${ch.totalLectures} lectures & Set 1 (50 PYQs) in this chapter to unlock its Topic Test!`, 'danger');
+        return;
+      }
+
+      activeTestChapterId = chapterId;
+      document.getElementById('test-modal-chapter-name').textContent = `${ch.subject}: ${ch.title}`;
+      document.getElementById('test-score-input').value = ch.testScore || 85;
+      document.getElementById('modal-topic-test').classList.remove('hidden');
+    };
+
+    window.confirmTopicTest = function() {
+      if (!activeTestChapterId) return;
+      const ch = myState.chapters.find(c => c.id === activeTestChapterId);
+      if (!ch) return;
+
+      const score = Math.max(0, Math.min(100, parseInt(document.getElementById('test-score-input').value, 10) || 0));
+      const wasDone = ch.testDone;
+      ch.testDone = true;
+      ch.testScore = score;
+      closeModal('modal-topic-test');
+
+      const shortTitle = ch.title.split('(')[0].trim();
+      if (!wasDone) {
+        playSound('levelup');
+        triggerConfetti();
+        myState.momentumHP = Math.min(100, myState.momentumHP + 15);
+        awardRewards(
+          score >= 85 ? 350 : 250,
+          score >= 85 ? 180 : 120,
+          `BOSS DEFEATED: ${shortTitle} (${score}%)!`,
+          `CONQUERED ${shortTitle} with ${score}% in Topic Test! 🏆`
+        );
+      } else {
+        pushToCloudRelay();
+        updateAllUI();
+      }
+    };
+
+    window.openEditLecturesModal = function(chapterId) {
+      const ch = myState.chapters.find(c => c.id === chapterId);
+      if (!ch) return;
+      activeEditLecChapterId = chapterId;
+      document.getElementById('edit-lec-chapter-name').textContent = ch.title;
+      document.getElementById('edit-lec-count-input').value = ch.totalLectures;
+      document.getElementById('modal-edit-lectures').classList.remove('hidden');
+    };
+
+    window.saveEditedLectureCount = function() {
+      const ch = myState.chapters.find(c => c.id === activeEditLecChapterId);
+      if (!ch) return;
+      const newTotal = Math.max(1, Math.min(30, parseInt(document.getElementById('edit-lec-count-input').value, 10) || 8));
+      ch.totalLectures = newTotal;
+      if (ch.completedLectures > newTotal) ch.completedLectures = newTotal;
+      closeModal('modal-edit-lectures');
+      pushToCloudRelay();
+      updateAllUI();
+      showToast(`Updated lecture count to ${newTotal} lectures.`, 'success');
+    };
+
+    window.openAddChapterModal = function() {
+      document.getElementById('new-ch-title').value = '';
+      document.getElementById('modal-add-chapter').classList.remove('hidden');
+    };
+
+    window.saveNewChapter = function() {
+      const subject = document.getElementById('new-ch-subject').value;
+      const title = document.getElementById('new-ch-title').value.trim();
+      const totalLectures = Math.max(1, Math.min(30, parseInt(document.getElementById('new-ch-lectures').value, 10) || 8));
+      if (!title) return;
+
+      myState.chapters.push({
+        id: 'custom-' + Date.now(),
+        subject,
+        title,
+        totalLectures,
+        completedLectures: 0,
+        pyqCount: 0,
+        testDone: false,
+        testScore: null
+      });
+      closeModal('modal-add-chapter');
+      pushToCloudRelay();
+      updateAllUI();
+      showToast(`Added "${title}" (${totalLectures} Lectures)`, 'success');
+    };
+
+    window.deleteChapter = function(chapterId) {
+      myState.chapters = myState.chapters.filter(c => c.id !== chapterId);
+      pushToCloudRelay();
+      updateAllUI();
+    };
+
+    window.openQuickAction = function() {
+      const candidate = myState.chapters.find(c => c.completedLectures > 0 && c.pyqCount < 100) || myState.chapters[0];
+      if (candidate) {
+        if (candidate.completedLectures === 0) candidate.completedLectures = 1;
+        addPyqs(candidate.id, 10);
+      }
+    };
+
+    window.simulateNewDay = function() {
+      if (myState.todayPyqsSolved >= 25 || myState.todayLecturesDone >= 2) {
+        myState.streak += 1;
+        myState.momentumHP = Math.min(100, myState.momentumHP + 15);
+        showToast(`New Day! Streak is now ${myState.streak}d & Shield restored!`, 'success');
+      } else {
+        myState.momentumHP = Math.max(15, myState.momentumHP - 30);
+        showToast(`New Day! Low activity yesterday—Shield took -30% HP damage!`, 'danger');
+      }
+      myState.todayPyqsSolved = 0;
+      myState.todayLecturesDone = 0;
+      pushToCloudRelay();
+      updateAllUI();
+    };
+
+    // -----------------------------------------------------------------------
+    // 8. MULTI-CHAPTER REVIEW TESTS
+    // -----------------------------------------------------------------------
+    let selectedReviewChapterIds = [];
+    let activeLoggingReviewTestId = null;
+
+    window.openCreateReviewTestModal = function() {
+      selectedReviewChapterIds = [];
+      document.getElementById('rt-title-input').value = '';
+      document.getElementById('rt-max-marks-input').value = '300';
+      document.getElementById('rt-selected-count').textContent = '0';
+      renderReviewChapterSelector();
+      document.getElementById('modal-create-review-test').classList.remove('hidden');
+    };
+
+    window.renderReviewChapterSelector = function() {
+      const subFilter = document.getElementById('rt-subject-filter').value;
+      const box = document.getElementById('rt-chapter-checkboxes');
+      const chapters = subFilter === 'All'
+        ? myState.chapters
+        : myState.chapters.filter(c => c.subject === subFilter);
+
+      box.innerHTML = chapters.map(ch => {
+        const checked = selectedReviewChapterIds.includes(ch.id);
+        const subShort = ch.subject === 'Physics' ? 'PHY' : ch.subject === 'Chemistry' ? 'CHEM' : 'MATH';
+        return `
+          <label class="flex items-center gap-2 p-1.5 rounded-lg border cursor-pointer text-xs transition ${checked ? 'bg-cyan-500/15 border-cyan-400 text-white' : 'bg-slate-900/70 border-slate-800 text-slate-300 hover:border-slate-700'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleReviewChapterPick('${ch.id}')" class="accent-cyan-400 rounded" />
+            <span class="font-mono text-[10px] px-1 rounded bg-slate-800 text-slate-400">${subShort}</span>
+            <span class="truncate">${ch.title.split('(')[0].trim()}</span>
+          </label>
+        `;
+      }).join('');
+    };
+
+    window.toggleReviewChapterPick = function(chId) {
+      if (selectedReviewChapterIds.includes(chId)) {
+        selectedReviewChapterIds = selectedReviewChapterIds.filter(id => id !== chId);
+      } else {
+        selectedReviewChapterIds.push(chId);
+      }
+      document.getElementById('rt-selected-count').textContent = selectedReviewChapterIds.length;
+      renderReviewChapterSelector();
+    };
+
+    window.saveNewReviewTest = async function() {
+      const title = document.getElementById('rt-title-input').value.trim();
+      const maxMarks = Math.max(20, parseInt(document.getElementById('rt-max-marks-input').value, 10) || 300);
+      if (!title) {
+        showToast('Enter a title for your Multi-Chapter Review Test.', 'danger');
+        return;
+      }
+      if (selectedReviewChapterIds.length < 2) {
+        showToast('Select at least 2 Class 12 chapters to combine into a Review Test!', 'danger');
+        return;
+      }
+
+      const newRt = {
+        id: 'rt12-' + Date.now(),
+        title,
+        chapterIds: [...selectedReviewChapterIds],
+        maxMarks,
+        myScore: null,
+        weakChapterIds: [],
+        createdBy: myState.name
+      };
+
+      myState.reviewTests.unshift(newRt);
+      closeModal('modal-create-review-test');
+      await logRoomEvent('progress', `created Multi-Chapter Test: "${title}" (${newRt.chapterIds.length} chapters)!`);
+      updateAllUI();
+      showToast(`Created Review Test "${title}"!`, 'success');
+    };
+
+    window.openLogReviewTestModal = function(rtId) {
+      const rt = myState.reviewTests.find(r => r.id === rtId);
+      if (!rt) return;
+      activeLoggingReviewTestId = rtId;
+      document.getElementById('log-rt-title').textContent = rt.title;
+      document.getElementById('log-rt-max').value = rt.maxMarks;
+      document.getElementById('log-rt-scored').value = rt.myScore !== null ? rt.myScore : Math.round(rt.maxMarks * 0.72);
+
+      const weakBox = document.getElementById('log-rt-weak-chapters');
+      weakBox.innerHTML = rt.chapterIds.map(cid => {
+        const ch = myState.chapters.find(c => c.id === cid);
+        const name = ch ? ch.title.split('(')[0].trim() : cid;
+        const isWeak = (rt.weakChapterIds || []).includes(cid);
+        return `
+          <label class="flex items-center gap-2 p-1.5 rounded bg-slate-900 border border-slate-800 text-xs text-slate-200 cursor-pointer">
+            <input type="checkbox" value="${cid}" ${isWeak ? 'checked' : ''} class="rt-weak-checkbox accent-amber-400" />
+            <span>${name}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('modal-log-review-test').classList.remove('hidden');
+    };
+
+    window.confirmLogReviewTest = async function() {
+      const rt = myState.reviewTests.find(r => r.id === activeLoggingReviewTestId);
+      if (!rt) return;
+
+      const scored = Math.max(0, Math.min(rt.maxMarks, parseInt(document.getElementById('log-rt-scored').value, 10) || 0));
+      const weakIds = Array.from(document.querySelectorAll('.rt-weak-checkbox:checked')).map(el => el.value);
+
+      const wasDone = rt.myScore !== null;
+      rt.myScore = scored;
+      rt.weakChapterIds = weakIds;
+      closeModal('modal-log-review-test');
+
+      const pct = Math.round((scored / rt.maxMarks) * 100);
+      if (!wasDone) {
+        playSound('levelup');
+        triggerConfetti();
+        myState.momentumHP = Math.min(100, myState.momentumHP + 25);
+        const bonusXp = 400 + Math.min(400, rt.chapterIds.length * 60);
+        const bonusCoins = 200 + Math.min(200, rt.chapterIds.length * 25);
+        awardRewards(
+          bonusXp,
+          bonusCoins,
+          `Review Test Conquered: ${scored}/${rt.maxMarks} (${pct}%)!`,
+          `scored ${scored}/${rt.maxMarks} (${pct}%) in Multi-Chapter Test "${rt.title}"! 🎯`
+        );
+      } else {
+        await pushToCloudRelay();
+        updateAllUI();
+        showToast(`Updated Review Test score to ${scored}/${rt.maxMarks} (${pct}%)`, 'success');
+      }
+    };
+
+    window.deleteReviewTest = async function(rtId) {
+      myState.reviewTests = myState.reviewTests.filter(r => r.id !== rtId);
+      await pushToCloudRelay();
+      updateAllUI();
+    };
+
+    // -----------------------------------------------------------------------
+    // 9. REWARD VAULT ACTIONS
+    // -----------------------------------------------------------------------
+    window.openAddRewardModal = function() {
+      document.getElementById('reward-title-input').value = '';
+      document.getElementById('modal-add-reward').classList.remove('hidden');
+    };
+
+    window.saveCustomReward = function() {
+      const title = document.getElementById('reward-title-input').value.trim();
+      const cost = Math.max(50, parseInt(document.getElementById('reward-cost-input').value, 10) || 250);
+      if (!title) return;
+      myState.rewards.push({ id: 'rew-' + Date.now(), title, cost, icon: 'gift' });
+      closeModal('modal-add-reward');
+      pushToCloudRelay();
+      updateAllUI();
+    };
+
+    window.redeemReward = function(id) {
+      const rew = myState.rewards.find(r => r.id === id);
+      if (!rew) return;
+      if (myState.momentumHP < 40) {
+        showToast('Momentum HP below 40%! Solve PYQs or watch lectures first to unlock rewards.', 'danger');
+        return;
+      }
+      if (myState.coins < rew.cost) {
+        showToast(`Need ${rew.cost - myState.coins} more Gold Coins!`, 'danger');
+        return;
+      }
+      myState.coins -= rew.cost;
+      myState.redemptions.unshift({ title: rew.title, cost: rew.cost, date: new Date().toLocaleDateString() });
+      playSound('levelup');
+      triggerConfetti();
+      showToast(`Redeemed: ${rew.title}! Enjoy your guilt-free break!`, 'gold');
+      pushToCloudRelay();
+      updateAllUI();
+    };
+
+    window.deleteReward = function(id) {
+      myState.rewards = myState.rewards.filter(r => r.id !== id);
+      pushToCloudRelay();
+      updateAllUI();
+    };
+
+    // -----------------------------------------------------------------------
+    // 10. UI RENDERING
+    // -----------------------------------------------------------------------
+    function updateAllUI() {
+      updateRoomHeaderUI();
+      renderTopHUD();
+      renderDuoArena();
+      renderCommandCenter();
+      renderSubjectPills();
+      renderChapters();
+      renderReviewTests();
+      renderAchievements();
+      renderShop();
+      lucide.createIcons();
+    }
+
+    function renderTopHUD() {
+      const { level, progressPct, rankTitle } = getLevelInfo(myState.xp);
+      document.getElementById('hud-coins').textContent = myState.coins.toLocaleString();
+      document.getElementById('hud-rank').textContent = rankTitle;
+      document.getElementById('hud-level').textContent = `LVL ${level}`;
+      document.getElementById('hud-xp-bar').style.width = `${progressPct}%`;
+    }
+
+    function renderDuoArena() {
+      const myLecDone = myState.chapters.reduce((a, c) => a + c.completedLectures, 0);
+      const myLecTotal = myState.chapters.reduce((a, c) => a + c.totalLectures, 0);
+      const myPyqsTotal = myState.chapters.reduce((a, c) => a + c.pyqCount, 0);
+      const myConquered = myState.chapters.filter(c => c.testDone).length;
+
+      document.getElementById('p1-name').textContent = myState.name;
+      document.getElementById('p1-avatar').textContent = myState.name.slice(0, 2).toUpperCase();
+      document.getElementById('p1-xp-badge').textContent = `${myState.xp.toLocaleString()} XP`;
+      document.getElementById('p1-streak-badge').textContent = `🔥 ${myState.streak}d streak`;
+      document.getElementById('p1-lectures-stat').textContent = `${myLecDone}/${myLecTotal}`;
+      document.getElementById('p1-pyqs-stat').textContent = myPyqsTotal.toLocaleString();
+      document.getElementById('p1-conquered-stat').textContent = `${myConquered}/${myState.chapters.length}`;
+      document.getElementById('p1-status-line').textContent = `Shield: ${myState.momentumHP}% HP • ${myState.todayLecturesDone} Lec today`;
+
+      if (partnerState && partnerState.chapters) {
+        const p2LecDone = partnerState.chapters.reduce((a, c) => a + (c.completedLectures || 0), 0);
+        const p2LecTotal = partnerState.chapters.reduce((a, c) => a + (c.totalLectures || 0), 0);
+        const p2PyqsTotal = partnerState.chapters.reduce((a, c) => a + (c.pyqCount || 0), 0);
+        const p2Conquered = partnerState.chapters.filter(c => c.testDone).length;
+
+        document.getElementById('p2-name').textContent = partnerState.name || 'Partner';
+        document.getElementById('p2-avatar').textContent = (partnerState.name || 'P2').slice(0, 2).toUpperCase();
+        document.getElementById('p2-live-tag').textContent = 'SYNCED';
+        document.getElementById('p2-live-tag').className = 'px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] font-bold';
+        document.getElementById('p2-xp-badge').textContent = `${(partnerState.xp || 0).toLocaleString()} XP`;
+        document.getElementById('p2-streak-badge').textContent = `🔥 ${partnerState.streak || 1}d streak`;
+        document.getElementById('p2-lectures-stat').textContent = `${p2LecDone}/${p2LecTotal}`;
+        document.getElementById('p2-pyqs-stat').textContent = p2PyqsTotal.toLocaleString();
+        document.getElementById('p2-conquered-stat').textContent = `${p2Conquered}/${partnerState.chapters.length}`;
+        document.getElementById('p2-status-line').textContent = `Last active: ${new Date(partnerState.updatedAt || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+
+        const totalXp = myState.xp + (partnerState.xp || 0);
+        const p1Share = totalXp > 0 ? Math.round((myState.xp / totalXp) * 100) : 50;
+        document.getElementById('coop-p1-bar').style.width = `${p1Share}%`;
+        document.getElementById('coop-p2-bar').style.width = `${100 - p1Share}%`;
+
+        const xpDiff = myState.xp - (partnerState.xp || 0);
+        const verdictEl = document.getElementById('race-verdict-text');
+        if (xpDiff > 0) {
+          verdictEl.textContent = `🔥 You are LEADING ${partnerState.name} by +${xpDiff} XP!`;
+          verdictEl.className = 'font-mono font-bold text-cyan-300';
+        } else if (xpDiff < 0) {
+          verdictEl.textContent = `⚠️ ${partnerState.name} is AHEAD by +${Math.abs(xpDiff)} XP!`;
+          verdictEl.className = 'font-mono font-bold text-amber-300';
+        } else {
+          verdictEl.textContent = `⚔️ Tied at ${myState.xp} XP!`;
+        }
+      }
+    }
+
+    function renderCommandCenter() {
+      const targetDate = new Date('2027-01-20T23:59:59');
+      const daysLeft = Math.max(1, Math.ceil((targetDate - new Date()) / (1000 * 60 * 60 * 24)));
+      document.getElementById('days-left').textContent = daysLeft;
+
+      const totalChapters = myState.chapters.length;
+      const conqueredChapters = myState.chapters.filter(c => c.testDone).length;
+      const totalLectures = myState.chapters.reduce((a, c) => a + c.totalLectures, 0);
+      const doneLectures = myState.chapters.reduce((a, c) => a + c.completedLectures, 0);
+      const remLectures = Math.max(0, totalLectures - doneLectures);
+
+      const totalPyqs = myState.chapters.reduce((a, c) => a + c.pyqCount, 0);
+      const minTargetPyqs = totalChapters * 50;
+      const remPyqs = Math.max(0, minTargetPyqs - totalPyqs);
+
+      const lecPerDay = (remLectures / daysLeft).toFixed(1);
+      const pyqPerDay = Math.ceil(remPyqs / daysLeft);
+      document.getElementById('required-pace').textContent = `${lecPerDay} Lec • ${pyqPerDay} PYQ/d`;
+
+      let scoreSum = 0;
+      let set1Count = 0;
+      let overdriveCount = 0;
+      for (const ch of myState.chapters) {
+        scoreSum += (ch.completedLectures / ch.totalLectures) * 30;
+        scoreSum += (Math.min(50, ch.pyqCount) / 50) * 50;
+        if (ch.testDone) scoreSum += 20;
+        if (ch.pyqCount >= 50) set1Count++;
+        if (ch.pyqCount >= 100) overdriveCount++;
+      }
+      const overallPct = totalChapters > 0 ? Math.round(scoreSum / totalChapters) : 0;
+
+      document.getElementById('overall-percent').textContent = `${overallPct}%`;
+      document.getElementById('chapters-fraction').textContent = `(${conqueredChapters}/${totalChapters} Bosses)`;
+      document.getElementById('overall-progress-bar').style.width = `${overallPct}%`;
+      document.getElementById('stage-breakdown-text').textContent = `${doneLectures}/${totalLectures} Lectures • ${conqueredChapters} Tests`;
+
+      document.getElementById('total-pyqs').textContent = totalPyqs.toLocaleString();
+      document.getElementById('target-pyqs').textContent = `/ ${minTargetPyqs.toLocaleString()} Set-1`;
+      document.getElementById('overdrive-count').textContent = `${set1Count} Set-1 • ${overdriveCount} Max`;
+
+      const hp = myState.momentumHP;
+      document.getElementById('momentum-hp').textContent = `${hp}%`;
+      document.getElementById('momentum-bar').style.width = `${hp}%`;
+      document.getElementById('today-pyq-goal').innerHTML = `Today's Log: <span class="text-white font-mono font-bold">${myState.todayPyqsSolved} PYQs</span> • <span class="text-cyan-300 font-mono font-bold">${myState.todayLecturesDone} Lec</span>`;
+
+      const momentumCard = document.getElementById('momentum-card');
+      const banner = document.getElementById('backlog-banner');
+      if (hp <= 50) {
+        momentumCard.classList.add('danger-pulse');
+        document.getElementById('momentum-status').textContent = 'CRITICAL!';
+        document.getElementById('momentum-status').className = 'text-[11px] font-bold text-rose-400';
+        banner.classList.remove('hidden');
+      } else {
+        momentumCard.classList.remove('danger-pulse');
+        document.getElementById('momentum-status').textContent = 'LOCKED IN';
+        document.getElementById('momentum-status').className = 'text-[11px] font-bold text-emerald-400';
+        banner.classList.add('hidden');
+      }
+    }
+
+    function renderSubjectPills() {
+      const subjects = [
+        { name: 'All', label: 'All Class 12 PCM', icon: 'layers' },
+        { name: 'Physics', label: 'Physics (12)', icon: 'atom' },
+        { name: 'Chemistry', label: 'Chemistry (12)', icon: 'flask-conical' },
+        { name: 'Mathematics', label: 'Maths (12)', icon: 'sigma' }
+      ];
+
+      document.getElementById('subject-pills').innerHTML = subjects.map(sub => {
+        const isActive = myState.selectedSubject === sub.name;
+        const list = sub.name === 'All' ? myState.chapters : myState.chapters.filter(c => c.subject === sub.name);
+        const conquered = list.filter(c => c.testDone).length;
+
+        return `
+          <button onclick="selectSubject('${sub.name}')" class="flex items-center justify-between p-3 rounded-xl border transition text-left ${isActive ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-lg shadow-cyan-500/15' : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:border-slate-700'}">
+            <div class="flex items-center gap-2">
+              <i data-lucide="${sub.icon}" class="w-4 h-4 ${isActive ? 'text-cyan-400' : 'text-slate-500'}"></i>
+              <span class="text-xs font-bold">${sub.label}</span>
+            </div>
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">${conquered}/${list.length}</span>
+          </button>
+        `;
+      }).join('');
+
+      const filtered = myState.selectedSubject === 'All' ? myState.chapters : myState.chapters.filter(c => c.subject === myState.selectedSubject);
+      const lecDone = filtered.reduce((a, c) => a + c.completedLectures, 0);
+      const lecTot = filtered.reduce((a, c) => a + c.totalLectures, 0);
+      const pyqs = filtered.reduce((a, c) => a + c.pyqCount, 0);
+
+      document.getElementById('subject-summary-bar').innerHTML = `
+        <span class="font-display font-bold text-sm text-white">${myState.selectedSubject === 'All' ? 'Class 12 PCM' : 'Class 12 ' + myState.selectedSubject} (${filtered.length} Chapters)</span>
+        <div class="flex flex-wrap items-center gap-4 text-xs font-mono">
+          <span class="text-cyan-300">Lectures: <strong>${lecDone}/${lecTot}</strong></span>
+          <span class="text-amber-300">Chapter PYQs: <strong>${pyqs} / ${filtered.length * 50} Set-1</strong></span>
+        </div>
+      `;
+    }
+
+    window.selectSubject = function(sub) {
+      myState.selectedSubject = sub;
+      renderSubjectPills();
+      renderChapters();
+      lucide.createIcons();
+    };
+
+    function renderChapters() {
+      const grid = document.getElementById('chapters-grid');
+      const filter = document.getElementById('status-filter').value;
+      const query = (document.getElementById('chapter-search-input')?.value || '').trim().toLowerCase();
+
+      let list = myState.selectedSubject === 'All'
+        ? myState.chapters
+        : myState.chapters.filter(c => c.subject === myState.selectedSubject);
+
+      if (query) {
+        list = list.filter(c => c.title.toLowerCase().includes(query) || c.subject.toLowerCase().includes(query));
+      }
+
+      list = list.filter(ch => {
+        if (filter === 'in-progress') return (ch.completedLectures > 0 || ch.pyqCount > 0) && !ch.testDone;
+        if (filter === 'pending') return ch.completedLectures === 0 && ch.pyqCount === 0;
+        if (filter === 'needs-pyq') return ch.completedLectures >= ch.totalLectures && ch.pyqCount < 50;
+        if (filter === 'ready-test') return ch.completedLectures >= ch.totalLectures && ch.pyqCount >= 50 && !ch.testDone;
+        if (filter === 'conquered') return ch.testDone;
+        if (filter === 'overdrive') return ch.pyqCount >= 100;
+        return true;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full rpg-card rounded-2xl p-8 text-center text-sm text-slate-400">No Class 12 chapters match your filter. Switch back to <strong>All Class 12 PCM</strong> or <strong>All Statuses</strong>!</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(ch => {
+        const allLecturesDone = ch.completedLectures >= ch.totalLectures;
+        const set1Done = ch.pyqCount >= 50;
+        const isOverdrive = ch.pyqCount >= 100;
+        const isConquered = ch.testDone;
+        const stage3Unlocked = allLecturesDone && set1Done;
+
+        const partnerCh = partnerState && partnerState.chapters
+          ? partnerState.chapters.find(pc => pc.id === ch.id)
+          : null;
+
+        let cardClass = 'rpg-card';
+        if (isOverdrive && isConquered) cardClass = 'rpg-card-overdrive';
+        else if (isConquered) cardClass = 'rpg-card-conquered';
+
+        const subBadgeColors = {
+          'Physics': 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
+          'Chemistry': 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
+          'Mathematics': 'text-amber-400 bg-amber-500/10 border-amber-500/30',
+        };
+
+        let lecturePillsHtml = '';
+        for (let i = 1; i <= ch.totalLectures; i++) {
+          const done = i <= ch.completedLectures;
+          lecturePillsHtml += `
+            <button 
+              onclick="toggleSingleLecturePill('${ch.id}', ${i})" 
+              class="px-2 py-1 rounded-md font-mono text-[11px] font-bold border transition ${
+                done 
+                  ? 'bg-cyan-500/25 border-cyan-400 text-cyan-200 shadow-sm shadow-cyan-500/20' 
+                  : 'bg-slate-900 border-slate-700/80 text-slate-400 hover:border-cyan-500/50 hover:text-slate-200'
+              }">
+              L${i}
+            </button>
+          `;
+        }
+
+        return `
+          <div class="${cardClass} rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-all">
+            <!-- Header -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border ${subBadgeColors[ch.subject]}">${ch.subject}</span>
+                  ${isConquered ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">👑 CONQUERED (${ch.testScore}%)</span>` : ''}
+                  ${isOverdrive ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">⚡ 100 PYQ MAX</span>` : ''}
+                </div>
+                <h3 class="font-bold text-sm sm:text-base text-white leading-snug">${ch.title}</h3>
+              </div>
+
+              <button onclick="deleteChapter('${ch.id}')" class="text-slate-600 hover:text-rose-400 p-1 transition" title="Remove Chapter">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Partner Live Comparison Strip -->
+            ${partnerCh ? `
+              <div class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-between text-[11px] font-mono">
+                <span class="text-amber-300 font-semibold">⚔️ ${partnerState.name}:</span>
+                <span class="text-slate-300">${partnerCh.completedLectures}/${partnerCh.totalLectures} Lec • ${partnerCh.pyqCount}/100 PYQs ${partnerCh.testDone ? `• Test ${partnerCh.testScore}%` : ''}</span>
+              </div>
+            ` : ''}
+
+            <!-- STAGE 1: GRANULAR LECTURES (L1 .. Ln) -->
+            <div class="p-3 rounded-xl bg-slate-950/75 border ${allLecturesDone ? 'border-cyan-500/45' : 'border-slate-800'} space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold ${allLecturesDone ? 'text-cyan-300' : 'text-slate-200'}">1. Lectures</span>
+                  <button onclick="openEditLecturesModal('${ch.id}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 font-mono text-[11px] font-bold text-cyan-300 flex items-center gap-1" title="Click to customize lecture count">
+                    <span>${ch.completedLectures}/${ch.totalLectures}</span>
+                    <i data-lucide="pencil" class="w-2.5 h-2.5"></i>
+                  </button>
+                </div>
+                ${!allLecturesDone ? `
+                  <button onclick="setLectureProgress('${ch.id}', ${ch.completedLectures + 1})" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-[11px] font-bold transition">
+                    +1 Lecture
+                  </button>
+                ` : `<span class="text-[11px] font-mono font-bold text-emerald-400">✓ ALL LECTURES DONE</span>`}
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${lecturePillsHtml}
+              </div>
+            </div>
+
+            <!-- STAGE 2: PER-CHAPTER PYQs (SET 1 = 50 MIN | SET 2 = 100 MAX) -->
+            <div class="p-3 rounded-xl bg-slate-950/75 border ${isOverdrive ? 'border-amber-400/60' : set1Done ? 'border-emerald-500/40' : 'border-slate-800'} space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold ${set1Done ? 'text-amber-300' : 'text-slate-200'}">2. Chapter PYQ Grind</span>
+                  <span class="ml-1.5 text-[10px] font-mono ${set1Done ? 'text-emerald-400' : 'text-slate-400'}">
+                    ${isOverdrive ? '(Set 2 Maxed!)' : set1Done ? '(Set 1 Cleared • Push to 100)' : '(50 Set-1 Min • 100 Max)'}
+                  </span>
+                </div>
+                <span class="font-mono text-sm font-extrabold ${isOverdrive ? 'text-amber-300' : set1Done ? 'text-emerald-400' : 'text-slate-200'}">${ch.pyqCount} / 100</span>
+              </div>
+
+              <div class="relative w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full transition-all duration-300 ${isOverdrive ? 'bg-gradient-to-r from-amber-500 to-yellow-300' : set1Done ? 'bg-gradient-to-r from-emerald-500 to-amber-400' : 'bg-cyan-500'}" style="width: ${ch.pyqCount}%"></div>
+                <div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-white/70" title="Set 1 Target: 50 PYQs for this chapter"></div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                <input type="range" min="0" max="100" value="${ch.pyqCount}" oninput="updatePyqCount('${ch.id}', this.value)" class="flex-1 min-w-[110px]" />
+                <div class="flex items-center gap-1.5">
+                  <button onclick="addPyqs('${ch.id}', 5)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-slate-200 transition">+5</button>
+                  <button onclick="addPyqs('${ch.id}', 10)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono font-bold text-amber-300 transition">+10</button>
+                  <button onclick="addPyqs('${ch.id}', 25)" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-mono font-bold text-amber-300 transition">+25</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- STAGE 3: CHAPTER TOPIC-WISE TEST -->
+            <div class="flex items-center justify-between gap-3 pt-0.5">
+              <div class="text-xs">
+                <span class="font-bold ${stage3Unlocked ? 'text-slate-200' : 'text-slate-500'}">3. Topic Test:</span>
+                <span class="text-slate-400 ml-1">${isConquered ? `Passed (${ch.testScore}%)` : stage3Unlocked ? 'Unlocked! Ready to battle' : 'Needs All Lectures + 50 PYQs'}</span>
+              </div>
+
+              <button onclick="openTopicTestModal('${ch.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition ${
+                isConquered
+                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
+                  : stage3Unlocked
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-lg shadow-emerald-600/25'
+                    : 'bg-slate-900 text-slate-500 border border-slate-800 cursor-not-allowed'
+              }">
+                <i data-lucide="${isConquered ? 'award' : stage3Unlocked ? 'swords' : 'lock'}" class="w-3.5 h-3.5"></i>
+                <span>${isConquered ? 'Retake Test' : 'Log Test Score'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderReviewTests() {
+      const tests = myState.reviewTests || [];
+      const completed = tests.filter(t => t.myScore !== null);
+      document.getElementById('review-count-pill').textContent = `${completed.length}/${tests.length}`;
+      document.getElementById('rt-stat-completed').textContent = completed.length;
+
+      if (completed.length > 0) {
+        const avgPct = Math.round(completed.reduce((acc, t) => acc + (t.myScore / t.maxMarks) * 100, 0) / completed.length);
+        document.getElementById('rt-stat-accuracy').textContent = `${avgPct}%`;
+      } else {
+        document.getElementById('rt-stat-accuracy').textContent = `--%`;
+      }
+
+      const weakSet = new Set();
+      completed.forEach(t => (t.weakChapterIds || []).forEach(id => weakSet.add(id)));
+      document.getElementById('rt-stat-weak').textContent = weakSet.size;
+
+      const grid = document.getElementById('review-tests-grid');
+      if (!tests.length) {
+        grid.innerHTML = `<div class="col-span-full rpg-card rounded-2xl p-8 text-center text-sm text-slate-400">No multi-chapter review tests yet. Click <strong>New Multi-Chapter Test</strong> above to combine Class 12 chapters!</div>`;
+        return;
+      }
+
+      grid.innerHTML = tests.map(rt => {
+        const isDone = rt.myScore !== null;
+        const pct = isDone ? Math.round((rt.myScore / rt.maxMarks) * 100) : 0;
+
+        const partnerRt = partnerState && Array.isArray(partnerState.reviewTests)
+          ? partnerState.reviewTests.find(prt => prt.id === rt.id && prt.myScore !== null)
+          : null;
+
+        const chapterTags = rt.chapterIds.map(cid => {
+          const ch = myState.chapters.find(c => c.id === cid);
+          const label = ch ? ch.title.split('(')[0].trim() : cid;
+          const isWeak = (rt.weakChapterIds || []).includes(cid);
+          return `<span class="px-2 py-0.5 rounded text-[10px] font-mono border ${isWeak ? 'bg-rose-500/20 border-rose-500/40 text-rose-300' : 'bg-slate-900 border-slate-700 text-slate-300'}">${isWeak ? '⚠️ ' : ''}${label}</span>`;
+        }).join('');
+
+        return `
+          <div class="${isDone ? 'rpg-card-conquered' : 'rpg-card'} rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/35">${rt.chapterIds.length} CHAPTERS COMBINED</span>
+                  ${isDone ? `<span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">SCORE: ${rt.myScore}/${rt.maxMarks} (${pct}%)</span>` : ''}
+                </div>
+                <h3 class="font-bold text-sm sm:text-base text-white">${rt.title}</h3>
+              </div>
+              <button onclick="deleteReviewTest('${rt.id}')" class="text-slate-600 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+
+            ${partnerRt ? `
+              <div class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/35 flex items-center justify-between text-xs font-mono">
+                <span class="text-amber-300 font-bold">⚔️ ${partnerState.name}'s Score:</span>
+                <span class="text-white font-bold">${partnerRt.myScore} / ${partnerRt.maxMarks} (${Math.round((partnerRt.myScore / partnerRt.maxMarks) * 100)}%)</span>
+              </div>
+            ` : ''}
+
+            <div class="flex flex-wrap gap-1.5">
+              ${chapterTags}
+            </div>
+
+            <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">Max Marks: <strong class="font-mono text-slate-200">${rt.maxMarks}</strong> • Reward: <strong class="font-mono text-amber-300">+${400 + Math.min(400, rt.chapterIds.length * 60)} XP</strong></span>
+              <button onclick="openLogReviewTestModal('${rt.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${isDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/25'}">
+                ${isDone ? 'Update Score' : 'Log Test Score'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAchievements() {
+      const unlocked = myState.unlockedBadges.length;
+      document.getElementById('badge-count-pill').textContent = `${unlocked}/${ACHIEVEMENTS_LIST.length}`;
+      document.getElementById('achievements-progress-text').textContent = `${unlocked} / ${ACHIEVEMENTS_LIST.length} Unlocked`;
+
+      document.getElementById('achievements-grid').innerHTML = ACHIEVEMENTS_LIST.map(ach => {
+        const isDone = myState.unlockedBadges.includes(ach.id);
+        return `
+          <div class="${isDone ? 'rpg-card-overdrive' : 'rpg-card opacity-60'} rounded-2xl p-4 flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${isDone ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40' : 'bg-slate-800 text-slate-500'}">
+              <i data-lucide="${ach.icon}" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold ${isDone ? 'text-amber-300' : 'text-slate-300'}">${ach.title}</h4>
+              <p class="text-xs text-slate-400 mt-0.5">${ach.desc}</p>
+              <p class="text-[11px] font-mono text-cyan-400 mt-1">+${ach.xp} XP</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderShop() {
+      document.getElementById('shop-coin-balance').textContent = myState.coins.toLocaleString();
+      document.getElementById('rewards-grid').innerHTML = myState.rewards.map(rew => {
+        const canAfford = myState.coins >= rew.cost && myState.momentumHP >= 40;
+        return `
+          <div class="rpg-card rounded-2xl p-4 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="${rew.icon || 'gift'}" class="w-4 h-4"></i>
+                </div>
+                <h4 class="text-sm font-bold text-slate-100">${rew.title}</h4>
+              </div>
+              <button onclick="deleteReward('${rew.id}')" class="text-slate-600 hover:text-rose-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+              <span class="font-mono text-sm font-bold text-amber-400 flex items-center gap-1"><i data-lucide="coins" class="w-4 h-4"></i> ${rew.cost}</span>
+              <button onclick="redeemReward('${rew.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${canAfford ? 'bg-amber-500 hover:bg-amber-400 text-obsidian' : 'bg-slate-800 text-slate-500'}">
+                Redeem
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const hist = document.getElementById('redemption-history');
+      hist.innerHTML = myState.redemptions.length === 0
+        ? `<p class="italic text-slate-500">No rewards redeemed yet.</p>`
+        : myState.redemptions.slice(0, 6).map(r => `<div class="flex justify-between py-1 border-b border-slate-800/60"><span class="text-slate-200">${r.title}</span><span class="font-mono text-amber-400">-${r.cost} coins (${r.date})</span></div>`).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. TABS, MODALS & BOOTSTRAP
+    // -----------------------------------------------------------------------
+    window.switchMainTab = function(tabName) {
+      ['quests', 'review-tests', 'achievements', 'shop'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}`).className = 'main-tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800';
+      });
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-${tabName}`).className = 'main-tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-lg shadow-indigo-600/25';
+      document.getElementById('quest-controls').style.display = tabName === 'quests' ? 'flex' : 'none';
+      lucide.createIcons();
+    };
+
+    window.closeModal = function(id) { document.getElementById(id).classList.add('hidden'); };
+    window.openResetModal = function() { document.getElementById('modal-reset').classList.remove('hidden'); };
+
+    window.executeReset = async function() {
+      myState.xp = 0;
+      myState.coins = 120;
+      myState.streak = 1;
+      myState.momentumHP = 100;
+      myState.todayPyqsSolved = 0;
+      myState.todayLecturesDone = 0;
+      myState.chapters = JSON.parse(JSON.stringify(JEE_CLASS12_PCM_CHAPTERS));
+      myState.unlockedBadges = [];
+      closeModal('modal-reset');
+      saveLocalCache();
+      await pushToCloudRelay();
+      updateAllUI();
+      showToast('Progress reset to Day 1.', 'info');
+    };
+
+    window.onload = async function() {
+      saveLocalCache();
+      updateAllUI();
+      renderActivityFeed();
+      // Auto-prompt name setup if opened via shared ?room=XXXXXX&pin=YYYY invite link
+      if (urlParams.get('room') && urlParams.get('pin')) {
+        openDuoModal();
+        showToast(`Joined Room ${activeRoomCode}! Set your Raider Name & click Save Name.`, 'gold');
+      }
+      await pushToCloudRelay();
+      await pullFromCloudRelay(false);
+      setInterval(() => pullFromCloudRelay(false), 12000);
+    };
+  </script>
+</body>
+</html>
