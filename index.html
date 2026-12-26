@@ -1231,48 +1231,62 @@
       }
     }
 
+    // Firebase Realtime Database URL (no trailing slash)
+    const FIREBASE_DB_URL = "https://jee-duo-raid-default-rtdb.firebaseio.com";
+
+    function getRoomDbPath() {
+      return `${FIREBASE_DB_URL}/rooms/${activeRoomCode}_${activeRoomPin}.json`;
+    }
+
     async function pushToCloudRelay(extraEvent = null) {
       myState.updatedAt = Date.now();
       saveLocalCache();
       setSyncBadge('syncing', 'SYNCING...');
 
-      const compactPayload = {
-        senderId: myDeviceId,
-        roomCode: activeRoomCode,
-        roomPin: activeRoomPin,
-        roomLocked,
-        roomAllowedIds,
-        player: {
-          deviceId: myDeviceId,
-          name: myState.name,
-          xp: myState.xp,
-          coins: myState.coins,
-          streak: myState.streak,
-          momentumHP: myState.momentumHP,
-          todayPyqsSolved: myState.todayPyqsSolved,
-          todayLecturesDone: myState.todayLecturesDone,
-          updatedAt: myState.updatedAt,
-          chapters: myState.chapters.map(c => ({
-            id: c.id,
-            subject: c.subject,
-            title: c.title,
-            totalLectures: c.totalLectures,
-            completedLectures: c.completedLectures,
-            pyqCount: c.pyqCount,
-            testDone: c.testDone,
-            testScore: c.testScore
-          })),
-          reviewTests: myState.reviewTests
-        },
-        event: extraEvent
+      const playerPayload = {
+        deviceId: myDeviceId,
+        name: myState.name,
+        xp: myState.xp,
+        coins: myState.coins,
+        streak: myState.streak,
+        momentumHP: myState.momentumHP,
+        todayPyqsSolved: myState.todayPyqsSolved,
+        todayLecturesDone: myState.todayLecturesDone,
+        updatedAt: myState.updatedAt,
+        chapters: myState.chapters.map(c => ({
+          id: c.id,
+          subject: c.subject,
+          title: c.title,
+          totalLectures: c.totalLectures,
+          completedLectures: c.completedLectures,
+          pyqCount: c.pyqCount,
+          testDone: c.testDone,
+          testScore: c.testScore
+        })),
+        reviewTests: myState.reviewTests
       };
 
       try {
-        await fetch(`https://ntfy.sh/${getRelayTopic()}`, {
-          method: 'POST',
-          headers: { 'Title': 'JEE2027_C12_SYNC' },
-          body: JSON.stringify(compactPayload)
+        await fetch(`${FIREBASE_DB_URL}/rooms/${activeRoomCode}_${activeRoomPin}/players/${myDeviceId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(playerPayload)
         });
+
+        await fetch(`${FIREBASE_DB_URL}/rooms/${activeRoomCode}_${activeRoomPin}/meta.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ roomLocked, roomAllowedIds })
+        });
+
+        if (extraEvent && extraEvent.id) {
+          await fetch(`${FIREBASE_DB_URL}/rooms/${activeRoomCode}_${activeRoomPin}/events/${extraEvent.id}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(extraEvent)
+          });
+        }
+
         setSyncBadge('synced', 'SYNCED • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
       } catch (err) {
         setSyncBadge('local', 'SAVED LOCALLY (TAP SYNC)');
@@ -1282,69 +1296,62 @@
     async function pullFromCloudRelay(isManual = false) {
       if (isManual) setSyncBadge('syncing', 'CHECKING PARTNER...');
       try {
-        const res = await fetch(`https://ntfy.sh/${getRelayTopic()}/json?poll=1&since=24h`);
-        if (!res.ok) throw new Error('Relay unavailable');
-        const text = await res.text();
-        const lines = text.trim().split('\n').filter(Boolean);
+        const res = await fetch(getRoomDbPath());
+        if (!res.ok) throw new Error('Firebase unavailable');
+        const roomData = await res.json();
 
-        let latestPartner = partnerState;
-        let updatedEvents = [...liveEvents];
-
-        for (const line of lines) {
-          try {
-            const wrapper = JSON.parse(line);
-            if (!wrapper.message) continue;
-            const data = JSON.parse(wrapper.message);
-            if (data.roomCode !== activeRoomCode || data.roomPin !== activeRoomPin) continue;
-
-            if (data.roomLocked && Array.isArray(data.roomAllowedIds) && data.roomAllowedIds.length >= 2) {
-              if (!data.roomAllowedIds.includes(myDeviceId)) {
-                showToast('This room is LOCKED (Max 2 Players already inside)!', 'danger');
-                return;
-              }
-              roomLocked = true;
-              roomAllowedIds = data.roomAllowedIds;
-            }
-
-            if (data.senderId !== myDeviceId && data.player) {
-              if (!latestPartner || (data.player.updatedAt || 0) >= (latestPartner.updatedAt || 0)) {
-                latestPartner = data.player;
-              }
-            }
-
-            if (data.event && data.event.id && !updatedEvents.some(e => e.id === data.event.id)) {
-              updatedEvents.push(data.event);
-              if (data.event.type === 'nudge' && data.senderId !== myDeviceId && (Date.now() - data.event.timestamp) < 120000) {
-                if (data.event.id !== lastSeenNudgeId) {
-                  lastSeenNudgeId = data.event.id;
-                  triggerIncomingNudgeBanner(data.event.senderName, data.event.message);
-                }
-              }
-            }
-          } catch (e) {}
+        if (!roomData) {
+          setSyncBadge('synced', 'SYNCED • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+          if (isManual) showToast('Room is live! Waiting for partner to join.', 'info');
+          return;
         }
 
-        if (latestPartner) {
-          partnerState = latestPartner;
-          if (Array.isArray(partnerState.reviewTests)) {
-            partnerState.reviewTests.forEach(prt => {
-              if (!myState.reviewTests.some(mrt => mrt.id === prt.id)) {
-                myState.reviewTests.push({ ...prt, myScore: null, weakChapterIds: [] });
-              }
-            });
+        if (roomData.meta && roomData.meta.roomLocked && Array.isArray(roomData.meta.roomAllowedIds) && roomData.meta.roomAllowedIds.length >= 2) {
+          if (!roomData.meta.roomAllowedIds.includes(myDeviceId)) {
+            showToast('This room is LOCKED (Max 2 Players already inside)!', 'danger');
+            return;
+          }
+          roomLocked = true;
+          roomAllowedIds = roomData.meta.roomAllowedIds;
+        }
+
+        if (roomData.players) {
+          const otherIds = Object.keys(roomData.players).filter(id => id !== myDeviceId);
+          if (otherIds.length > 0) {
+            otherIds.sort((a, b) => (roomData.players[b].updatedAt || 0) - (roomData.players[a].updatedAt || 0));
+            partnerState = roomData.players[otherIds[0]];
+
+            if (Array.isArray(partnerState.reviewTests)) {
+              partnerState.reviewTests.forEach(prt => {
+                if (!myState.reviewTests.some(mrt => mrt.id === prt.id)) {
+                  myState.reviewTests.push({ ...prt, myScore: null, weakChapterIds: [] });
+                }
+              });
+            }
           }
         }
 
-        updatedEvents.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-        liveEvents = updatedEvents.slice(0, 30);
+        if (roomData.events) {
+          const evList = Object.values(roomData.events);
+          evList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          liveEvents = evList.slice(0, 30);
+
+          const newest = liveEvents[0];
+          if (newest && newest.type === 'nudge' && newest.senderId !== myDeviceId && (Date.now() - newest.timestamp) < 120000) {
+            if (newest.id !== lastSeenNudgeId) {
+              lastSeenNudgeId = newest.id;
+              triggerIncomingNudgeBanner(newest.senderName, newest.message);
+            }
+          }
+        }
 
         saveLocalCache();
         updateAllUI();
         setSyncBadge('synced', 'SYNCED • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-        if (isManual) showToast(partnerState ? `Synced! Partner ${partnerState.name} is at ${partnerState.xp} XP.` : 'Synced with cloud! Waiting for partner to join Room + PIN.', 'success');
+        if (isManual) showToast(partnerState ? `Synced! ${partnerState.name} is at ${partnerState.xp} XP.` : 'Synced! Waiting for partner to join.', 'success');
       } catch (err) {
         setSyncBadge('local', 'READY (TAP SYNC)');
-        if (isManual) showToast('Could not reach cloud relay—use Instant Sync Code in Room modal if needed.', 'danger');
+        if (isManual) showToast('Could not reach Firebase—check your Database URL or network.', 'danger');
       }
     }
 
@@ -1549,11 +1556,12 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. POMODORO BOSS SPRINT (1.5x MULTIPLIER)
+    // 5. POMODORO BOSS SPRINT (1.5x MULTIPLIER - BACKGROUND-SAFE TIMESTAMP)
     // -----------------------------------------------------------------------
     let pomoDuration = 25 * 60;
     let pomoSeconds = pomoDuration;
     let pomoRunning = false;
+    let pomoEndTime = null;
     let pomoInterval = null;
 
     window.togglePomodoroPanel = function() {
@@ -1562,42 +1570,56 @@
 
     window.setPomodoroDuration = function(mins) {
       pomoRunning = false;
+      pomoEndTime = null;
       clearInterval(pomoInterval);
       pomoDuration = mins * 60;
       pomoSeconds = pomoDuration;
       updatePomodoroUI();
     };
 
+    function tickPomodoro() {
+      if (!pomoRunning || !pomoEndTime) return;
+      const remaining = Math.max(0, Math.ceil((pomoEndTime - Date.now()) / 1000));
+      pomoSeconds = remaining;
+      updatePomodoroUI();
+
+      if (remaining === 0) {
+        pomoRunning = false;
+        pomoEndTime = null;
+        clearInterval(pomoInterval);
+        pomoSeconds = pomoDuration;
+        awardRewards(150, 75, 'Completed Full Focus Sprint!');
+        updatePomodoroUI();
+      }
+    }
+
     window.startStopPomodoro = function() {
       if (pomoRunning) {
+        tickPomodoro();
         pomoRunning = false;
+        pomoEndTime = null;
         clearInterval(pomoInterval);
       } else {
         pomoRunning = true;
+        pomoEndTime = Date.now() + pomoSeconds * 1000;
         playSound('lecture');
         showToast('1.5x Focus Sprint Started! Every action earns +50% XP & Coins!', 'gold');
-        pomoInterval = setInterval(() => {
-          if (pomoSeconds > 0) {
-            pomoSeconds--;
-            updatePomodoroUI();
-          } else {
-            pomoRunning = false;
-            clearInterval(pomoInterval);
-            pomoSeconds = pomoDuration;
-            awardRewards(150, 75, 'Completed Full Focus Sprint!');
-            updatePomodoroUI();
-          }
-        }, 1000);
+        pomoInterval = setInterval(tickPomodoro, 500);
       }
       updatePomodoroUI();
     };
 
     window.resetPomodoro = function() {
       pomoRunning = false;
+      pomoEndTime = null;
       clearInterval(pomoInterval);
       pomoSeconds = pomoDuration;
       updatePomodoroUI();
     };
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && pomoRunning) tickPomodoro();
+    });
 
     function updatePomodoroUI() {
       const m = String(Math.floor(pomoSeconds / 60)).padStart(2, '0');
